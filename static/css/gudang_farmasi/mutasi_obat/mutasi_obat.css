@@ -1,0 +1,549 @@
+/* ===================================================
+   MUTASI OBAT - CLONE FROM PENERIMAAN OBAT
+=================================================== */
+
+/* ======================
+   FORM GRID & INPUTS
+====================== */
+.penerimaan-grid {
+    display: grid;
+    grid-template-columns: 320px 320px auto;
+    column-gap: 25px;
+    row-gap: 16px;
+}
+
+/* Perbaikan select Ruangan Tujuan */
+#ruangan_id {
+    width: 60%;
+    min-width: 100px;
+}
+/* Textarea sejajar label */
+textarea.input-keterangan {
+    margin-left: 0;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    height: 38px;
+    align-items: center;
+}
+
+.form-row.label-top {
+    align-items: flex-start;
+}
+
+.form-row label {
+    width: 110px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.row-2 {
+    grid-column: 1 / 4;  /* span 3 kolom */
+    height: auto;
+}
+
+.row-2 textarea {
+    width: 100%;
+}
+
+input,
+select,
+textarea {
+    border-radius: 8px;
+    border: 1px solid #cfd8dc;
+    padding: 6px 10px;
+    font-size: 13px;
+    background: #ffffff;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 4px rgba(25, 118, 210, 0.25);
+}
+
+/* KETERANGAN FIELD */
+.input-keterangan {
+    width: 40%;
+    height: 60px;
+}
+
+/* FORM BOX */
+.section-box {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+/* Page title kecil di dalam modul */
+.page-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 18px 0;
+}
+
+/* ============ DETAIL TABLE FIXED ============ */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 30px;
+}
+
+/* Min-width mengikuti jumlah kolom MUTASI */
+.table-detail {
+    min-width: 1200px;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    white-space: nowrap;
+    table-layout: fixed;
+}
+
+/* Width setiap kolom (10 kolom) */
+.table-detail th:nth-child(1),
+.table-detail td:nth-child(1) { width: 40px; text-align: center; }
+
+.table-detail th:nth-child(2),
+.table-detail td:nth-child(2) { width: 110px; }
+
+.table-detail th:nth-child(3),
+.table-detail td:nth-child(3) { width: 230px; }
+
+.table-detail th:nth-child(4),
+.table-detail td:nth-child(4) { width: 120px; }
+
+.table-detail th:nth-child(5),
+.table-detail td:nth-child(5) { width: 110px; text-align: center; }
+
+.table-detail th:nth-child(6),
+.table-detail td:nth-child(6) { width: 100px; text-align: center; }
+
+.table-detail th:nth-child(7),
+.table-detail td:nth-child(7) { width: 100px; text-align: center; }
+
+.table-detail th:nth-child(8),
+.table-detail td:nth-child(8) { width: 110px; text-align: right; }
+
+.table-detail th:nth-child(9),
+.table-detail td:nth-child(9) { width: 120px; text-align: right; }
+
+.table-detail th:nth-child(10),
+.table-detail td:nth-child(10) { width: 50px; text-align: center; }
+
+/* Sticky Header */
+.table-detail thead th {
+    position: sticky;
+    top: 0;
+    background: #f5faff;
+    z-index: 6;
+}
+
+/* Sticky Footer */
+.table-detail tfoot {
+    position: sticky;
+    bottom: 0;
+    background: #eef4ff;
+    z-index: 5;
+}
+
+/* Total label alignment */
+.total-row .label-total {
+    text-align: right;
+    padding-right: 15px;
+    font-weight: bold;
+}
+
+/* Total input styling */
+.total-row input {
+    font-weight: bold;
+    text-align: right;
+    background: #dfe9ff !important;
+    border: 1px solid #bcd0ff;
+}
+
+/* Ensure TOTAL row aligns with scrolling */
+.table-detail tfoot td {
+    border-top: 2px solid #bcd0ff;
+}
+
+/* Input number alignment */
+input.jml,
+input.qty-masuk,
+input.qty-mutasi {
+    text-align: center;
+}
+
+/* Rupiah value align right */
+input.uang {
+    text-align: right;
+}
+
+/* ======================
+   AUTOCOMPLETE OBAT
+====================== */
+td.cell-obat {
+    position: relative;
+}
+
+.suggest-obat {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.suggest-obat div {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.suggest-obat div:hover {
+    background: #1976d2;
+    color: #fff;
+}
+
+/* ======================
+      BUTTONS
+====================== */
+.btn-primary {
+    background: #1f77ff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #0f63dd;
+}
+
+.btn-secondary {
+    background: #e3e3e3;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.detail-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Make readonly look beda dikit */
+input.readonly {
+    background: #f3f6ff;
+}
+
+/* Select2 biar nggak aneh */
+.select2-container .select2-selection {
+    height: 32px !important;
+    border-radius: 8px;
+    border: 1px solid #cfd8dc;
+}
+.select2-container .select2-selection__rendered {
+    line-height: 30px !important;
+}
+.select2-container .select2-selection__arrow {
+    height: 30px !important;
+}
+
+/* =========================
+   LIST HEADER (FILTER + ADD)
+========================= */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.top-controls input[type="date"],
+.top-controls input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+}
+
+/* =========================
+   LIST TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.list-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.list-table thead th {
+    padding: 10px 12px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.list-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    white-space: nowrap;
+}
+
+.list-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+.list-table thead th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.list-table thead th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* =========================
+   FORCE MODAL OVERLAY FIX
+========================= */
+.modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0,0,0,0.45) !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999 !important;
+}
+
+.modal-overlay.show {
+    display: flex !important;
+}
+
+.modal-box {
+    background: #fff;
+    width: 95vw;
+    height: 95vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* ======================
+   MODAL HEADER STYLE
+====================== */
+.modal-header {
+    padding: 14px 20px;
+    background: #184a78;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+/* ======================
+   MODAL BODY & FOOTER
+====================== */
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #ddd;
+    background: #fafafa;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ======================
+   FORM GRID FIX
+====================== */
+.penerimaan-grid {
+    display: grid;
+    grid-template-columns: 300px 300px auto;
+    column-gap: 24px;
+    row-gap: 14px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-row label {
+    width: 110px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.row-2 {
+    grid-column: 1 / 4;
+}
+
+/* ======================
+   DETAIL TABLE CLEANUP
+====================== */
+.table-detail {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+.table-detail th,
+.table-detail td {
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.table-detail input {
+    height: 32px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+/* =================================
+   SWEETALERT Z-INDEX FIX
+================================= */
+.swal2-container {
+    z-index: 20000 !important;
+}
+
+/* =================================
+   DETAIL TABLE COLUMN WIDTH
+================================= */
+.table-detail th:nth-child(1),
+.table-detail td:nth-child(1) {
+    width: 50px; /* No */
+}
+
+.table-detail th:nth-child(2),
+.table-detail td:nth-child(2) {
+    width: 130px; /* Kode Obat */
+}
+
+.table-detail th:nth-child(3),
+.table-detail td:nth-child(3) {
+    width: 45%; /* Nama Obat & Alkes (DIPANJANGIN) */
+}
+
+.table-detail th:nth-child(4),
+.table-detail td:nth-child(4) {
+    width: 120px; /* Qty Tersedia */
+}
+
+.table-detail th:nth-child(5),
+.table-detail td:nth-child(5) {
+    width: 120px; /* Qty Keluar */
+}
+
+.table-detail th:nth-child(6),
+.table-detail td:nth-child(6) {
+    width: 50px; /* Aksi */
+}
+
+/* input nama obat full */
+.table-detail td:nth-child(3) input.nama-obat {
+    width: 100%;
+}
+
+.suggest-obat {
+    max-width: 100%;
+}
+
+.table-detail td:nth-child(3) input {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================
+   AUTOCOMPLETE OBAT (SAMA PENERIMAAN)
+========================================= */
+.suggest-obat {
+    position: fixed;
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 30000;
+    display: none;
+    padding: 4px 0;
+    font-size: 13px;
+}
+
+/* item */
+.suggest-obat .item-suggest {
+    padding: 8px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* hover */
+.suggest-obat .item-suggest:hover {
+    background: #e7f1ff;
+}
+
+/* selected (keyboard / click) */
+.suggest-obat .item-suggest.active {
+    background: #2f80ed;
+    color: #fff;
+}
+
+/* scrollbar mirip penerimaan */
+.suggest-obat::-webkit-scrollbar {
+    width: 6px;
+}
+.suggest-obat::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.suggest-obat .item-suggest.active {
+    background: #2f80ed;
+    color: #fff;
+}

@@ -1,0 +1,184 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/users/users.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Manajemen User</h2>
+
+<div class="top-controls">
+
+    {% if permissions.can_add %}
+    <button class="btn-add-icon" onclick="openAddUser()" title="Tambah User">
+        <img src="{{ url_for('static', filename='icons/add.png') }}">
+    </button>
+    {% endif %}
+
+    <input type="text" id="searchUsername" placeholder="Cari username..." onkeyup="filterUser()">
+    <input type="text" id="searchNama" placeholder="Cari nama pegawai..." onkeyup="filterUser()">
+</div>
+
+<div class="table-container">
+
+    <table class="users-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Pegawai</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th width="80">Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="userTableBody">
+            {% for u in users %}
+            <tr id="row-{{ u[0] }}">
+
+                <td>{{ u[1] }}</td>
+                <td>{{ u[5] }}</td>
+                <td>{{ u[6] }}</td>
+
+                <td>
+                    {% if u[3] %}
+                        <span class="status-active">Aktif</span>
+                    {% else %}
+                        <span class="status-nonactive">Nonaktif</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if permissions.can_edit %}
+                    <button class="btn-action edit" onclick="openEditUser({{ u[0] }})">
+                        <img src="{{ url_for('static', filename='icons/pencil.png') }}">
+                    </button>
+                    {% endif %}
+
+                    {% if permissions.can_delete %}
+                    <button class="btn-action delete" onclick="deleteUser({{ u[0] }})">
+                        <img src="{{ url_for('static', filename='icons/hapus.png') }}">
+                    </button>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+
+<!-- ========================= ADD MODAL ========================= -->
+{% if permissions.can_add %}
+<div class="modal" id="modalAdd">
+    <div class="modal-box">
+
+        <h3>Tambah User</h3>
+
+        <!-- GRID BARU (LABEL KIRI INPUT KANAN) -->
+        <form id="formAddUser" class="form-grid">
+
+            <div class="form-row">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="form-row">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div class="form-row">
+                <label>Pegawai</label>
+                <select name="pegawai_id" required>
+                    <option value="">-- pilih pegawai --</option>
+                    {% for p in pegawai %}
+                        <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Role</label>
+                <select name="role_id" required>
+                    <option value="">-- pilih role --</option>
+                    {% for r in roles %}
+                        <option value="{{ r[0] }}">{{ r[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+                <button class="btn-save" type="submit">Simpan</button>
+                <button class="btn-cancel" type="button" onclick="closeAddUser()">Batal</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endif %}
+
+
+<!-- ========================= EDIT MODAL ========================= -->
+{% if permissions.can_edit %}
+<div class="modal" id="modalEdit">
+    <div class="modal-box">
+
+        <h3>Edit User</h3>
+
+        <form id="formEditUser" class="form-grid">
+
+            <input type="hidden" name="id" id="edit_id">
+
+            <div class="form-row">
+                <label>Username</label>
+                <input type="text" id="edit_username" name="username" required>
+            </div>
+
+            <div class="form-row">
+                <label>Password</label>
+                <input type="password" id="edit_password" name="password">
+            </div>
+
+            <div class="form-row">
+                <label>Pegawai</label>
+                <select name="pegawai_id" id="edit_pegawai_id" required>
+                    {% for p in pegawai %}
+                        <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Role</label>
+                <select name="role_id" id="edit_role_id" required>
+                    {% for r in roles %}
+                        <option value="{{ r[0] }}">{{ r[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Status</label>
+                <select name="status" id="edit_status">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+                <button class="btn-save" type="submit">Update</button>
+                <button class="btn-cancel" type="button" onclick="closeEditUser()">Batal</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/admin/users/users.js') }}"></script>
+
+{% endblock %}

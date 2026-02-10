@@ -1,0 +1,88 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static',
+        filename='css/gudang_farmasi/laporan/laporan_persediaan.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for(
+    'static',
+    filename='js/gudang_farmasi/laporan/laporan_persediaan.js'
+) }}"></script>
+{% endblock %}
+
+
+{% block content %}
+
+
+<h2 class="page-title">Laporan Persediaan</h2>
+
+<!-- ================= FILTER HEADER ================= -->
+<div class="top-controls">
+
+    <input type="date"
+           id="filterStartDate"
+           class="input-date">
+
+    <span style="margin:0 6px;">s/d</span>
+
+    <input type="date"
+           id="filterEndDate"
+           class="input-date">
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari Nama / Kode Obat">
+    
+    <select id="filterRuangan" class="input-select">
+    <option value="">-- Pilih Ruangan --</option></select>
+
+    <button type="button"
+            class="btn-primary"
+            id="btnTampilkan">
+        🔍 Tampilkan
+    </button>
+    <button class="btn-secondary" id="btnPdf">🖨️ PDF</button>
+    <button class="btn-success" id="btnExcel">📊 Excel</button>
+</div>
+
+<!-- ================= TABLE ================= -->
+<div class="table-container">
+    <div class="table-wrapper">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th style="width:50px">No</th>
+                    <th style="width:120px">Kode Obat</th>
+                    <th style="min-width:380px">Nama Obat</th>
+                    <th style="width:130px">Jenis</th>
+                    <th style="width:130px">Kategori</th>
+
+                    <th style="width:120px; text-align:right">Saldo Awal</th>
+                    <th style="width:120px; text-align:right">Stok Masuk</th>
+                    <th style="width:120px; text-align:right">Mutasi Masuk</th>
+                    <th style="width:120px; text-align:right">Stok Keluar</th>
+                    <th style="width:120px; text-align:right">Mutasi Keluar</th>
+
+                    <th style="width:120px; text-align:right">Stok Akhir</th>
+                    <th style="width:140px; text-align:right">HPP Rata-rata</th>
+                    <th style="width:160px; text-align:right">Nilai Persediaan</th>
+                </tr>
+            </thead>
+
+            <tbody id="listPersediaan">
+                <!-- DATA DIISI VIA JS NANTI -->
+            </tbody>
+        </table>
+    </div>
+
+    <div id="emptyState"
+         class="empty-state"
+         style="display:none;">
+        Tidak ada data persediaan.
+    </div>
+</div>
+
+{% endblock %}

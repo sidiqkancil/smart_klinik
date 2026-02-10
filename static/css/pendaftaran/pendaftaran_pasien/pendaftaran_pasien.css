@@ -1,0 +1,534 @@
+.page-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.section-box {
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.section-box h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.grid-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.grid-col {
+    flex: 1;
+    min-width: 280px;
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.form-row label {
+    width: 130px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+input,
+select,
+textarea {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 230px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 55px;
+    resize: none;
+}
+
+.req {
+    color: red;
+    font-size: 11px;
+}
+
+.birth-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.umur-label {
+    font-size: 11px;
+    color: #444;
+}
+
+.suggest-box {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    width: 230px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 13px;
+    display: none;
+    z-index: 1000;
+}
+
+.suggest-box div {
+    padding: 6px;
+    cursor: pointer;
+}
+
+.suggest-box div:hover {
+    background: #e6f2ff;
+}
+
+.btn-primary {
+    background: #1E90FF;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #ccc;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.action-row {
+    margin-top: 18px;
+    text-align: right;
+}
+
+/* ==========================
+   INPUT WIDTH
+========================== */
+.input-long {
+    width: 260px;
+}
+
+.input-short {
+    width: 150px;
+}
+
+.input-medium {
+    width: 200px;
+}
+
+.input-tgl {
+    width: 120px;
+}
+
+.input-tglkunjungan {
+    width: 160px;
+}
+
+/* ==========================
+   INVALID (MERAH)
+========================== */
+.invalid-field {
+    border: 1px solid red !important;
+    background: transparent !important;
+}
+
+textarea.invalid-field {
+    border: 1px solid red !important;
+    background: transparent !important;
+}
+
+/* ==========================
+   INVALID FIELD (garis merah saja)
+========================== */
+.invalid-field,
+.content .invalid-field,
+body.dark-mode .invalid-field {
+    border: 1px solid red !important;
+    background: white !important;     /* Tidak merah */
+}
+
+/* Tooltip error bubble */
+.tooltip-error {
+    position: absolute;
+    background: #ffcc80;
+    color: #333;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-left: 4px solid #ff9800;
+}
+
+/* Arrow bawah */
+.tooltip-error::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 15px;
+    border-width: 0 6px 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent #ffcc80 transparent;
+}
+
+/* Icon warning */
+
+
+/* Fade-in animation */
+@keyframes fadeInSmooth {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply fade-in to tooltip */
+.tooltip-error {
+    animation: fadeInSmooth 0.25s ease-out;
+}
+
+.tooltip-error::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 15px;
+    border-width: 0 6px 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent #ffcc80 transparent;
+}
+
+/* Container Kelurahan */
+.form-row.kelurahan-row {
+    position: relative;
+}
+
+/* Box suggestion */
+.suggest-box {
+    position: absolute;
+    top: 100%;          /* PAS langsung di bawah input */
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 13px;
+    z-index: 2000;
+    display: none;
+}
+
+/* Autocomplete Suggest Box - NIK */
+#suggest_nik {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    width: 100%;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 999;
+    display: none;
+    font-size: 13px;
+    top: 100%;
+    left: 130px; /* Geser sesuai label width */
+}
+
+#suggest_nik div {
+    padding: 6px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+#suggest_nik div:hover {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.card {
+    width: 300px;
+    border: 2px solid #444;
+    padding: 12px;
+    border-radius: 10px;
+    margin: auto;
+    text-align: left;
+}
+
+.header {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.info {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.qr {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.qr img {
+    width: 90px;
+    height: 90px;
+}
+
+.barcode {
+    text-align: center;
+    margin-top: 8px;
+}
+.barcode img {
+    width: 250px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    align-items: center;
+    padding-left: 20px; /* sesuai arah panah gambar kamu */
+}
+
+.action-row button {
+    white-space: nowrap;
+}
+
+/* ==========================================
+   CSS PERBAIKAN TOMBOL (SERAGAM & RAPIH)
+========================================== */
+/* =======================
+   ACTION BUTTONS
+======================= */
+.action-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* Semua tombol seragam */
+.action-row button {
+    min-width: 170px;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+/* Primary */
+.btn-primary { background: #1E90FF; color: #fff; }
+.btn-primary:hover { background: #1877d3; }
+
+/* Secondary */
+.btn-secondary { background: #6c757d; color: #fff; }
+.btn-secondary:hover { background: #5a6268; }
+
+/* INFO (Print Kunjungan) */
+.btn-info { background: #0dcaf0; color: #000; }
+.btn-info:hover:enabled { background: #0bb5d6; }
+
+/* SUCCESS (Print Pasien) */
+.btn-success { background: #198754; color: #fff; }
+.btn-success:hover:enabled { background: #146c43; }
+
+/* Disabled State seragam */
+button:disabled {
+    opacity: 0.45;
+    background: #bcbcbc !important;
+    color: #fff !important;
+    cursor: not-allowed;
+}
+
+.grid-container.grid-3 {
+    display: flex;
+    gap: 25px;
+}
+
+.grid-container.grid-3 .grid-col {
+    flex: 1;
+    min-width: 260px;
+}
+
+.auto-box {
+    padding: 8px;
+    min-height: 80px;
+    width: 230px;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* ===========================
+   AUTO CHARGE CARD UI
+=========================== */
+.auto-charge-card {
+    padding: 14px 16px;
+    width: 380px;             /* ⬅ Lebar diperbesar */
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,0.08),
+        0 4px 8px rgba(0,0,0,0.05);
+    animation: fadeIn 0.25s ease-out;
+    margin-left: -10px;       /* ⬅ Geser ke kiri */
+    margin-top: -20px;       /* ⬅ Geser ke kiri */
+    min-height: 120px;
+}
+
+
+.ac-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+}
+
+.ac-item {
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+.ac-item b {
+    font-weight: 600;
+}
+
+.ac-total {
+    margin-top: 10px;
+    border-top: 1px solid #ddd;
+    padding-top: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    text-align: right;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* ==========================
+   FIX RAPIH GRID BPJS
+========================== */
+.bpjs-box {
+    margin-top: 20px;
+    padding: 20px 25px;
+    background: #f4f8ff;
+    border: 1px solid #c7daf8;
+    border-radius: 10px;
+}
+
+/* 3 kolom seimbang */
+.bpjs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    column-gap: 35px;
+    row-gap: 14px;
+}
+
+/* Setiap kolom */
+.bpjs-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Form BPJS row */
+.bpjs-box .form-row {
+    display: flex;
+    align-items: center;     /* ⬅ memperbaiki radio + input sejajar */
+    gap: 10px;
+    margin-bottom: 5px !important;
+}
+
+/* Label lebih pendek agar input geser kiri */
+.bpjs-box .form-row label {
+    width: 140px;            /* ⬅ bisa adjust 130–150 */
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Input BPJS panjang */
+.bpjs-box input[type="text"],
+.bpjs-box input[type="date"] {
+    width: 220px;            /* ⬅ samakan semua input agar rapi */
+    padding: 7px 8px;
+}
+
+
+
+
+
+/* ===== FIX BARIS JENIS RUJUKAN ===== */
+.bpjs-fullrow {
+    grid-column: 1 / span 3 !important;
+    display: flex;
+    gap: 5px !important; /* Ubah Jarak Label → Radio Group */
+}
+
+.bpjs-fullrow label {
+    width: 100px !important;
+    margin-right: 0 !important;
+    font-weight: 600;
+}
+
+.bpjs-fullrow .radio-group {
+    display: flex;
+    gap: 5px !important; /* PCare ↔ RS */
+}
+
+.bpjs-fullrow .radio-item {
+    display: flex;
+    gap: 1px !important; /* Radio ↔ Teks */
+}
+
+.suggest-box div.active {
+    background: #0d6efd;
+    color: #fff;
+}

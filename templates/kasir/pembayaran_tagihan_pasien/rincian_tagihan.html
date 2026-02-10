@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rincian Tagihan - {{ header.no_rm }}</title>
+    <style>
+        /* CSS RESET & PRINT SETTINGS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 11px; line-height: 1.4; color: #000; background: #f0f0f0; padding: 20px; }
+        
+        .sheet { background: white; width: 210mm; min-height: 297mm; padding: 15mm; margin: 0 auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); position: relative; }
+        .header-logo { text-align: center; margin-bottom: 20px; }
+        .header-logo img { width: 280px; height: auto; }
+        .title { text-align: center; font-size: 12px; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; }
+
+        .meta-container { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .meta-table { width: 48%; border-collapse: collapse; }
+        .meta-table td { padding: 2px 0; vertical-align: top; }
+        .label { width: 35%; }
+        .value { width: 65%; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .data-table th { border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; padding: 6px 4px; text-align: left; font-size: 10px; }
+        .data-table td { padding: 4px; font-size: 10px; vertical-align: top; }
+        .data-table .group-row td { font-weight: bold; padding: 8px 5px; background-color: #f9f9f9; border-bottom: 1px solid #eee; }
+        .data-table .item-row td { border-bottom: 0.5px solid #eee; }
+        .text-right { text-align: right; }
+
+        .summary-section { margin-top: 10px; border-top: 1.5px solid #000; padding-top: 5px; }
+        .summary-row { display: flex; justify-content: flex-end; padding: 3px 0; font-weight: bold; }
+        .summary-label { width: 200px; text-align: left; }
+        .summary-value { width: 150px; text-align: right; }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .sheet { box-shadow: none; margin: 0; width: 100%; padding: 10mm; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sheet">
+        <button class="no-print" onclick="window.print()" style="position: absolute; top: 10px; right: 10px; padding: 8px 15px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px;">Cetak Dokumen</button>
+
+        <div class="header-logo">
+            <img src="/static/images/logo-small.png" alt="Logo Rumah Sakit">
+        </div>
+
+        <div class="title">Rincian Tagihan Pasien</div>
+
+        <div class="meta-container">
+            <table class="meta-table">
+                <tr><td class="label">No Pembayaran</td><td class="value">: {{ header.no_pembayaran or '-' }}</td></tr>
+                <tr><td class="label">Cara Bayar</td><td class="value">: {{ header.cara_bayar or '-' }}</td></tr>
+                <tr><td class="label">Penjamin</td><td class="value">: {{ header.penjamin or '-' }}</td></tr>
+                <tr><td class="label">Alamat</td><td class="value">: {{ header.alamat or '-' }}</td></tr>
+            </table>
+            <table class="meta-table">
+                <tr><td class="label">Tgl. Daftar</td><td class="value">: {{ header.tgl_daftar }}</td></tr>
+                <tr><td class="label">No. RM / Nama</td><td class="value">: {{ header.no_rm }} / {{ header.nama_lengkap }}</td></tr>
+                <tr><td class="label">No. Daftar</td><td class="value">: {{ header.no_daftar }}</td></tr>
+                <tr><td class="label">Unit Utama</td><td class="value">: {{ header.ruangan }}</td></tr>
+            </table>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th width="30%">Uraian Layanan/Obat</th>
+                    <th width="20%">Pelaksana/Dokter</th>
+                    <th width="15%">Waktu Transaksi</th>
+                    <th width="5%" class="text-right">Jml</th>
+                    <th width="10%" class="text-right">Harga</th>
+                    <th width="10%" class="text-right">Sub Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set current_kategori = namespace(val='') %}
+                {% for item in rincian_layanan %}
+                    {% if item.kategori != current_kategori.val %}
+                        <tr class="group-row">
+                            <td colspan="7">
+                                {% if item.ruangan %} {{ item.ruangan }}{% endif %}
+                            </td>
+                        </tr>
+                        {% set current_kategori.val = item.kategori %}
+                    {% endif %}
+
+                    <tr class="item-row">
+                        <td style="padding-left: 10px;">{{ item.uraian }}</td>
+                        <td>{{ item.dokter or '-' }}</td>
+                        <td>{{ item.tgl }}</td>
+                        <td class="text-right">{{ item.qty or 0 }}</td>
+                        <td class="text-right">{{ "{:,.2f}".format(item.harga | default(0) | float) }}</td>
+                        <td class="text-right">{{ "{:,.2f}".format(item.subtotal | default(0) | float) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+       <div class="summary-section">
+    <div class="summary-row">
+        <div class="summary-label">TOTAL TAGIHAN</div>
+        <div class="summary-value">Rp {{ "{:,.2f}".format(total_tagihan | default(0) | float) }}</div>
+    </div>
+            <div class="summary-row" style="color: #555; font-size: 10px;">
+                <div class="summary-label">Terbilang:</div>
+                <div class="summary-value" style="width: 100%; text-align: right; font-style: italic;">
+                    # {{ total_tagihan | int }} Rupiah #
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

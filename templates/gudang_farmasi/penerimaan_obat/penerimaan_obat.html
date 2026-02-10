@@ -1,0 +1,224 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/gudang_farmasi/penerimaan_obat/penerimaan_obat.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Penerimaan Obat</h2>
+
+<!-- ================= LIST HEADER ================= -->
+<div class="top-controls">
+    <input type="date" id="filterStart">
+    <input type="date" id="filterEnd">
+    <input type="text" id="filterSearch"
+           placeholder="Cari No Penerimaan / Supplier / No Faktur">
+
+    <button type="button" id="btnOpenModal" class="btn-primary">
+        + Tambah Penerimaan
+    </button>
+</div>
+
+<!-- ================= LIST TABLE ================= -->
+<div class="table-container">
+    <table class="list-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>No Penerimaan</th>
+                <th>Tanggal Terima</th>
+                <th>Supplier</th>
+                <th>No Faktur</th>
+                <th>Total Harga</th>
+                <th>Total Diskon</th>
+                <th>Total PPN</th>
+                <th>Total PPh</th>
+                <th>Total HPP</th>
+                <th>Total Nilai</th>
+                <th>User</th>
+                <th style="text-align:center;">Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="listPenerimaan">
+            <!-- data dari API list -->
+        </tbody>
+    </table>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+        Tidak ada data penerimaan.
+    </div>
+</div>
+
+<!-- =====================================================
+     MODAL : TAMBAH PENERIMAAN OBAT
+====================================================== -->
+<div id="modalPenerimaan" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+
+        <!-- ===== MODAL HEADER ===== -->
+        <div class="modal-header">
+            <h3>Tambah Penerimaan Obat</h3>
+            <button type="button" class="modal-close"
+                    onclick="closeModal()">✕</button>
+        </div>
+
+        <!-- ===== MODAL BODY ===== -->
+        <div class="modal-body">
+
+            <!-- ================= FORM HEADER ================= -->
+            <form id="formPenerimaan" class="section-box" novalidate>
+                <h3>Data Penerimaan</h3>
+
+                <div class="penerimaan-grid">
+
+                    <div class="form-row">
+                        <label>No Penerimaan</label>
+                        <input type="text" id="nomor_penerimaan"
+                               readonly placeholder="Otomatis">
+                    </div>
+
+                    <div class="form-row supplier-row">
+                        <label>Supplier *</label>
+                        <input type="text" id="supplier_input"
+                               autocomplete="off" required>
+                        <input type="hidden" id="supplier_id">
+                        <div id="supplier_suggestions"
+                             class="suggest-box"></div>
+                    </div>
+
+                    <div class="form-row row-2">
+                        <label>Keterangan</label>
+                        <textarea id="keterangan"
+                                  class="input-keterangan"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Nomor Faktur *</label>
+                        <input type="text" id="nomor_faktur">
+                    </div>
+
+                    <div class="form-row">
+                        <label>Tanggal Terima *</label>
+                        <input type="datetime-local"
+                               id="tanggal_masuk" required>
+                    </div>
+
+                </div>
+            </form>
+
+            <!-- ================= DETAIL TABLE ================= -->
+            <div class="section-box">
+                <h3>Detail Obat</h3>
+
+                <form id="formDetailObat">
+                    <div class="table-wrapper">
+
+                        <table class="table-detail" id="tableDetail">
+
+    <colgroup>
+        <col style="width:40px">
+        <col style="width:110px">
+        <col style="width:240px">
+        <col style="width:120px">
+        <col style="width:140px">
+        <col style="width:120px">
+        <col style="width:120px">
+        <col style="width:90px">
+
+        <col style="width:140px">
+        <col style="width:90px">
+        <col style="width:140px">
+        <col style="width:90px">
+        <col style="width:140px">
+        <col style="width:90px">
+        <col style="width:140px">
+        <col style="width:150px">
+        <col style="width:160px">
+    </colgroup>
+
+    <thead>
+        <tr>
+            <th>No.</th>
+            <th>Kode Obat</th>
+            <th>Nama Obat & Alkes</th>
+            <th>No. Batch *</th>
+            <th>Tgl Kadaluarsa *</th>
+            <th>Satuan Besar</th>
+            <th>Satuan Kecil</th>
+            <th>Qty Masuk</th>
+            <th>Harga (Rp)</th>
+            <th>Diskon (%)</th>
+            <th>Diskon (Rp)</th>
+            <th>PPN (%)</th>
+            <th>PPN (Rp)</th>
+            <th>PPh (%)</th>
+            <th>PPh (Rp)</th>
+            <th>HPP</th>
+            <th>Sub Total</th>
+        </tr>
+    </thead>
+
+    <tbody id="detailBody">
+        <!-- row obat -->
+    </tbody>
+
+    <tfoot>
+        <tr class="total-row">
+            <td colspan="8" class="label-total">TOTAL</td>
+
+            <td><input id="tot_harga" class="uang readonly" readonly></td>
+            <td></td>
+            <td><input id="tot_diskon_rp" class="uang readonly" readonly></td>
+            <td></td>
+            <td><input id="tot_ppn_rp" class="uang readonly" readonly></td>
+            <td></td>
+            <td><input id="tot_pph_rp" class="uang readonly" readonly></td>
+            <td><input id="tot_hpp" class="uang readonly" readonly></td>
+            <td><input id="tot_subtotal" class="uang readonly" readonly></td>
+        </tr>
+    </tfoot>
+
+</table>
+
+                    </div>
+
+                    <button type="button" id="btnAddObat"
+                            class="btn-primary">
+                        + Tambah Obat
+                    </button>
+                </form>
+            </div>
+
+        </div>
+        <!-- ===== END MODAL BODY ===== -->
+
+        <!-- ===== MODAL FOOTER ===== -->
+        <div class="modal-footer">
+            <button type="button" id="btnSimpan"
+                    class="btn-primary">💾 Simpan</button>
+            <button type="button" class="btn-secondary"
+                    onclick="closeModal()">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="{{ url_for('static',
+    filename='js/gudang_farmasi/penerimaan_obat/penerimaan_obat.js') }}?v=9">
+</script>
+
+<script>
+function closeModal() {
+    document.getElementById("modalPenerimaan").style.display = "none";
+}
+</script>
+{% endblock %}

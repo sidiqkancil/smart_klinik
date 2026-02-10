@@ -1,0 +1,91 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/kunjungan_pasien/kunjungan_pasien.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Kunjungan Pasien</h2>
+
+<div class="top-controls">
+
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart" value="{{ today }}">
+        <span>s/d</span>
+        <input type="date" id="filterEnd" value="{{ today }}">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama / No Kunjungan...">
+
+    <!---<button id="btnFilter" class="btn-filter">
+        🔍 Tampilkan
+    </button>--->
+    <select id="filterInstalasi" class="filter-select">
+        <option value="">Semua Instalasi</option>
+    </select>
+</div>
+
+<div class="filter-box">
+
+    
+    <select id="filterRuangan" class="filter-select">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <select id="filterDokter" class="filter-select">
+        <option value="">Semua Dokter</option>
+    </select>
+
+    <select id="filterPenjamin" class="filter-select">
+        <option value="">Semua Penjamin</option>
+    </select>
+    <button id="btnExportExcel" class="btn-export">📥 Export Excel</button>
+
+</div>
+
+
+<div class="table-container">
+    <table class="kunjungan-table">
+        <thead>
+            <tr>
+    <th style="width:40px;">No</th>
+    <th>No Kunjungan</th>
+    <th>No RM</th>
+    <th>Nama Pasien</th>
+    <th>Ruangan / Poli</th>
+    <th>Dokter</th>
+    <th>Penjamin</th>
+    <th>Tgl Kunjungan</th>
+    <th>Status Pengunjung</th>
+    <th>Status Antrian</th>
+    <th style="width:110px;">Aksi</th>
+</tr>
+
+        </thead>
+        <tbody id="kunjunganTableBody">
+            <!-- diisi JS -->
+ 
+
+        </tbody>
+        
+    </table>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+        Tidak ada data kunjungan untuk filter ini.
+    </div>
+</div>
+
+<!-- Simpan permission ke JS -->
+<script>
+    window.KUNJUNGAN_PERMISSIONS = {
+        can_view: {{ 'true' if permissions.can_view else 'false' }},
+        can_delete: {{ 'true' if permissions.can_delete else 'false' }}
+    };
+</script>
+
+<script src="{{ url_for('static', filename='js/pendaftaran/kunjungan_pasien/kunjungan_pasien.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

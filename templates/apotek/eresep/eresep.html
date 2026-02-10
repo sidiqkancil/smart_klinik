@@ -1,0 +1,223 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/apotek/eresep/eresep.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">E-Resep Pasien</h2>
+
+<div class="top-controls">
+    <div class="filter-group">
+        <label>Tanggal E-Resep/Order:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama Pasien...">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="ANTRIAN">ANTRIAN</option>
+        <option value="PROSES">PROSES</option>
+        <option value="SELESAI">SELESAI</option>
+        <option value="BATAL">BATAL</option>
+    </select>
+</div>
+
+<!-- 📌 TABLE DATA E-RESEP -->
+<div class="table-container">
+    <table class="eresep-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tgl Order</th>
+                <th>Ruangan Order</th>
+                <th>Ruangan Tujuan</th>
+                <th>No Kunjungan</th>
+                <th>No Eresep</th>
+                <th>No RM</th>
+                <th>Nama Pasien</th>
+                <th>Dokter</th>
+                <th id="thNoAntrian" style="cursor:pointer">No Antrian <span id="sortIcon">↑</span></th>
+                <th>Status</th>
+                <th style="width:120px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyEresep">
+            <tr>
+                <td colspan="10" style="text-align:center;">Memuat data...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Default set Tanggal WIB -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const todayID = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+    document.getElementById("filterStart").value = todayID;
+    document.getElementById("filterEnd").value = todayID;
+});
+
+
+
+</script>
+<script>
+    const ICON_DETAIL = "{{ url_for('static', filename='icons/view.png') }}";
+    const ICON_PROSES = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_BATAL  = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add   | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit  | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete| default(false) | tojson }};
+</script>
+
+
+<script src="{{ url_for('static', filename='js/apotek/eresep/eresep.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ================= POPUP PENJUALAN RESEP ================= -->
+<div id="popupPenjualan" class="popup-overlay hidden">
+    <div class="popup-content popup-penjualan">
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Proses Penjualan Resep</h3>
+            <button class="close-btn" type="button">×</button>
+        </div>
+         <!-- ================= INFO PASIEN ================= -->
+            <div class="info-grid">
+                <div><b>No RM</b> : <span id="pj_no_rm">-</span></div>
+                <div><b>Nama</b> : <span id="pj_nama">-</span></div>
+                <div><b>Dokter</b> : <span id="pj_dokter">-</span></div>
+                <div><b>No. Kunjungan</b> : <span id="pj_nokunjungan">-</span></div>
+                <div><b>No. Eresep</b> : <span id="pj_nomoreresep">-</span></div>
+                <div><b>Ruangan</b> : <span id="pj_ruanganorder">-</span></div>
+            </div>
+            <!-- ================= END INFO PASIEN ================= -->
+             <input type="hidden" id="pj_ruangan_tujuan_id">
+
+        <!-- BODY -->
+        <div class="popup-body">
+            
+
+            <!-- ================= HEADER PENJUALAN ================= -->
+            <div class="penjualan-header">
+
+                <!-- KIRI -->
+                <div class="header-left">
+                    <div class="form-row">
+                        <label>Tanggal Resep</label>
+                        <input type="datetime-local" id="tglResep" readonly>
+                    </div>
+
+                    <div class="form-row">
+                        <label>No. Penjualan</label>
+                        <input type="text" value="- Otomatis -" readonly>
+                    </div>
+
+
+                    <div class="form-row">
+                        <label>Keterangan</label>
+                        <textarea rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- KANAN -->
+                <div class="header-right">
+                    <div class="form-row">
+                        <label>Tanggal Penjualan</label>
+                        <input type="datetime-local" id="tglPenjualan">
+                    </div>
+                     <div class="tambah-baris-wrapper kanan">
+                        <button type="button" class="btn-tambah-baris" title="Tambah Baris"
+                        onclick="tambahBarisKosong()">+</button>
+                    </div>
+
+                </div>
+               
+
+
+            </div>
+            <!-- ================= END HEADER PENJUALAN ================= -->
+
+
+           
+
+
+            <!-- ================= TABEL OBAT ================= -->
+            <div class="table-wrapper">
+                <table class="table-obat">
+                    <thead>
+                        <tr>
+                            <th>Obat</th>
+                            <th>Qty Resep</th>
+                            <th>Qty Dilayani</th>
+                            <th>Sisa Stok</th>
+                            <th>Harga Satuan</th>
+                            <th>Harga</th>
+                            <th>Diskon (%)</th>
+                            <th>Diskon (Rp)</th>
+                            <th>PPN (%)</th>
+                            <th>PPN (Rp)</th>
+                            <th class="col-signa">Signa</th>
+                            <th class="col-subtotal">Subtotal</th>
+                            <th style="width:40px; text-align:center;">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPenjualan">
+                        <tr>
+                            <td colspan="12" style="text-align:center">
+                                Memuat...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- ================= END TABEL ================= -->
+
+
+            <!-- ================= TOTAL ================= -->
+            <div class="total-wrapper">
+                <div class="total-box">
+                    <div class="row">
+                        <span>Total Subtotal</span>
+                        <span class="value">0</span>
+                    </div>
+                    <div class="row">
+                        <span>Total Diskon</span>
+                        <span class="value">0</span>
+                    </div>
+                    <div class="row">
+                        <span>Total PPN</span>
+                        <span class="value">0</span>
+                    </div>
+                    <div class="row grand-total">
+                        <span>GRAND TOTAL</span>
+                        <span class="value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= END TOTAL ================= -->
+
+        </div>
+        <!-- END BODY -->
+
+
+        <!-- FOOTER -->
+        <div class="popup-footer">
+            <button class="btn-primary" type="button" onclick="handleSimpan()">Simpan</button>
+
+            <button class="btn-secondary" type="button">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= END POPUP ================= -->
+
+{% endblock %}

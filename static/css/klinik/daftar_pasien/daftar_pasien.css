@@ -1,0 +1,2001 @@
+/* ============================================================
+   TITLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP FILTER BAR
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 225px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.20);
+}
+
+.filter-select:hover {
+    border-color: #0EA5E9;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.kunjungan-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.kunjungan-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 16px;
+}
+
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+}
+
+.kunjungan-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ============================================================
+   STATUS BADGE
+============================================================ */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-antrian { background-color: #007bff; }
+.status-dipanggil { background-color: #ffc107; color: #000; }
+.status-selesai  { background-color: #28a745; }
+.status-batal    { background-color: #dc3545; }
+
+/* ============================================================
+   ACTION ICON BUTTON
+============================================================ */
+.btn-call,
+.btn-periksa {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 18px;
+    transition: 0.15s;
+}
+
+.btn-call:hover,
+.btn-periksa:hover {
+    transform: scale(1.3);
+}
+
+/* ============================================================
+   FULLSCREEN PANEL
+============================================================ */
+.panel-periksa {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+    transition: right .35s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.panel-periksa.show {
+    right: 0;
+}
+
+.panel-header {
+    background: #004B87;
+    color: #fff;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ============================================================
+   INFO PASIEN GRID
+============================================================ */
+.panel-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 24px;
+    padding: 10px 16px;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-box label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #004B87;
+    min-width: 110px;
+}
+
+.info-box span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FORM BLOCK
+============================================================ */
+.form-block {
+    background: #fff;
+    padding: 14px;
+    margin: 18px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.form-block h3 {
+    font-size: 15px;
+    font-weight: bold;
+    color: #084772;
+    margin-bottom: 10px;
+}
+
+/* header di dalam form-block (judul + tombol di kanan) */
+.form-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* tombol + Tambah SOAP */
+.btn-add-soap {
+    background: #0EA5E9;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-soap:hover {
+    background: #0077b6;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    resize: none;
+}
+
+/* kartu hasil SOAP di Tab Catatan (kalau sudah ada data) */
+
+.soap-card hr {
+    border: none;
+    height: 1px;
+    background: #cfe1f9;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   GRID ALERGI
+============================================================ */
+.alergi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 28px;
+    margin-top: 16px !important;
+}
+
+.alergi-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.radio-row h3 {
+    margin: 0;
+}
+
+.radio-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.alergi-item textarea {
+    margin-top: 10px;
+}
+
+/* ============================================================
+   STICKY FOOTER
+============================================================ */
+.panel-footer {
+    position: sticky;
+    bottom: 0;
+    background: #e7f0ff;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #cde;
+}
+
+.btn-cancel {
+    background: #d1d1d1;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    flex: .5;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-simpan {
+    flex: 1;
+    background: #409EFF;
+    color: #fff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-simpan:hover {
+    background: #1d7fe0;
+}
+
+/* ============================================================
+   TAB SYSTEM
+============================================================ */
+.tab-container {
+    display: flex;
+    gap: 6px;
+    margin: 10px 16px 0;
+    border-bottom: 2px solid #dbe4ec;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #e8f3ff;
+    color: #084772;
+    border-radius: 8px 8px 0 0;
+}
+
+.tab-btn.active {
+    background: #084772;
+    color: #fff;
+}
+
+
+/* ============================================================
+   POPUP SOAP
+============================================================ */
+#popupSOAP {
+    display: none; /* <== WAJIB */
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+.popup-soap {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-soap.hidden {
+    display: none;
+}
+
+.popup-content {
+    background: #fff;
+    width: 90%;
+    max-width: 1100px;
+    border-radius: 14px;
+    padding: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeScale .25s ease-in-out;
+}
+
+
+.hidden {
+    display: none !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}
+
+
+
+@keyframes fadeScale {
+    from { opacity: 0; transform: scale(.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Inline layout for Anamnesa */
+.inline-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inline-field textarea {
+    flex: 1;
+    margin: 0;
+}
+
+.label-inline {
+    min-width: 120px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #084772;
+}
+
+
+/* Fix posisi tombol X di Popup SOAP */
+.popup-header {
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.popup-close:hover {
+    color: #000;
+}
+
+/* Terapkan layout fisik juga untuk Tab SOAP utama */
+/* Terapkan layout fisik juga untuk Tab SOAP utama */
+
+
+.diagnosa-section {
+    background: #f6faff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.diagnosa-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #084772;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.diagnosa-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.diagnosa-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+}
+
+.jenis-radio {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.btn-delete-diagnosa {
+    background: #d33;
+    border: none;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-add {
+    margin-top: 8px;
+    background: #0EA5E9;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.btn-add:hover {
+    background: #0077b6;
+}
+
+
+.autocomplete-box {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 999;
+}
+
+.autocomplete-item {
+    padding: 6px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.autocomplete-item:hover {
+    background: #eef7ff;
+}
+
+.diag-dropdown {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    width: 95%;
+    margin-top: 4px;
+    z-index: 9999;
+    display: none;
+}
+
+.diag-item {
+    padding: 8px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.diag-item:hover {
+    background: #eef6ff;
+}
+
+
+.diagnosa-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.diagnosa-tag {
+    background: #E0F2FF;
+    border: 1px solid #66BCEF;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.diagnosa-tag button {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: red;
+    padding: 0 3px;
+}
+
+
+
+.btn-delete-diagnosa {
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.diagnosa-list-tag {
+    background: #cce9ff;
+    padding: 6px 10px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 6px 4px 0;
+    font-size: 13px;
+    cursor: default;
+}
+
+.diagnosa-list-tag .remove-tag {
+    margin-left: 8px;
+    cursor: pointer;
+    color: red;
+    font-weight: bold;
+}
+
+/* ============================================================
+   FIX AUTO COMPLETE FLOAT / MENGAMBANG
+============================================================ */
+
+
+
+.diagnosa-row-inline label {
+    min-width: 150px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #084772;
+}
+
+
+/* ============================================================
+   BEAUTIFY INPUT DIAGNOSA
+============================================================ */
+.diagnosa-input-wrapper input {
+    width: 280px;
+    padding: 8px 10px;
+    border: 1px solid #cdd6e3;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.diagnosa-input-wrapper input:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+
+
+/* ============================================================
+   SECTION SEPARATOR FIX — RAPIH & ELEGAN
+============================================================ */
+.form-section {
+    background: #ffffff;
+    padding: 20px 22px;
+    margin: 26px 16px;
+    border-radius: 16px;
+    border: 1px solid #e4ecf5;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+/* Judul Seksi — estetik */
+.form-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #084772;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 12px;
+}
+
+/* Responsive spacing */
+@media(max-width: 768px) {
+    .form-section {
+        margin: 20px 10px;
+        padding: 18px;
+    }
+}
+
+
+
+/* Styling Diagnosa Section Biar Seragam */
+.form-section.diagnosa-section {
+    padding: 20px 22px;
+    margin: 26px 16px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e4ecf5;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+/* Judul Diagnosa */
+.form-section.diagnosa-section .form-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #084772;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 12px;
+}
+
+
+
+.diagnosa-row-inline label {
+    min-width: 150px;
+    font-weight: 600;
+    color: #084772;
+}
+
+.diagnosa-input-wrapper input {
+    width: 280px;
+    padding: 8px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+}
+.tindakan-row-inline label {
+    min-width: 120px;
+    font-weight: 600;
+    color: #084772;
+}
+
+.btn-add-tindakan {
+    background: #0EA5E9;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+.btn-add-tindakan:hover {
+    background: #007bb8;
+}
+
+.tindakan-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.tindakan-table th {
+    background: #084772;
+    color: #fff;
+    padding: 10px;
+}
+
+.tindakan-table td {
+    padding: 8px;
+    border-bottom: 1px solid #e4e7ec;
+}
+
+
+/* Judul dalam setiap tindakan (E-Resep / Lab / Radiologi) */
+.tindakan-section {
+    background: #f9fcff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    border: 1px solid #e1ebf5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.035);
+    transition: 0.2s;
+}
+
+.tindakan-section:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.tindakan-section .form-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 10px;
+    color: #064a77;
+}
+.tindakan-row-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+}
+
+
+.tindakan-row-inline input {
+    border-radius: 10px;
+    border: 1px solid #cbd9e7;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #fff;
+}
+
+
+/* Table lebih modern */
+.tindakan-table {
+    border-radius: 10px !important;
+}
+
+.tindakan-table th {
+    background: #0C4A6E;
+    border-radius: 0;
+    font-size: 13px;
+}
+
+.tindakan-table tbody tr:hover {
+    background: #f1f9ff;
+    transition: 0.15s;
+}
+
+/* Text kosong lebih estetik */
+.table-placeholder {
+    text-align: center;
+    font-style: italic;
+    color: #8ca1b4;
+}
+
+/* Header tabel lebih soft */
+.tindakan-table thead th {
+    background: linear-gradient(90deg, #0B4C6B, #0D6789);
+    border: none;
+    font-size: 12.8px;
+    font-weight: 600;
+    padding: 10px 8px;
+    letter-spacing: .3px;
+    text-transform: none;
+}
+
+/* Rounded corners for only the first & last column */
+.tindakan-table thead th:first-child {
+    border-top-left-radius: 10px;
+}
+.tindakan-table thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+/* Set column background slightly softer in body */
+.tindakan-table tbody tr td {
+    background: #ffffff;
+}
+
+/* Remove heavy line under header */
+.tindakan-table th + th {
+    border-left: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Samakan tabel tindakan dengan tabel diagnosa */
+.tindakan-table,
+.diagnosa-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    overflow: visible;   /* ✅ FIX */
+    border-radius: 12px !important;
+}
+
+#tbodyTindakan,
+#tbodyTindakan tr,
+#tbodyTindakan td {
+    overflow: visible !important;
+}
+
+
+/* Header style */
+.tindakan-table thead th,
+.diagnosa-table thead th {
+    background: #084772;
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Rounded edge persis kaya Diagnosa */
+.tindakan-table thead th:first-child,
+.diagnosa-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+.tindakan-table thead th:last-child,
+.diagnosa-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* Body cell: pasin tinggi + hover */
+.tindakan-table td,
+.diagnosa-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e3e9ef;
+    background: #ffffff;
+}
+
+.tindakan-table tbody tr:hover,
+.diagnosa-table tbody tr:hover {
+    background: #f3f9ff;
+}
+
+/* 🔹PERLEBAR POPUP UTAMA SAJA — TANPA MENGUBAH ISI FORM */
+#popupSOAP .popup-content {
+    width: 95% !important;
+    max-width: 1300px !important;
+}
+
+/* 🔹RAPIH MARGIN DI DALAM — TANPA SENTUH GRID */
+#popupSOAPBody {
+    padding: 0 20px; /* kanan-kiri sedikit lega */
+}
+
+
+/* 🔥 Sticky Header untuk Popup Tambah SOAP */
+#popupSOAP .popup-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #ffffff; /* Penting biar nutup konten */
+    border-bottom: 1px solid #08080a;
+    padding: 16px 0 12px;
+}
+
+
+/* Tombol X tetap di kanan & sejajar */
+#popupSOAP .popup-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.btn-plus {
+    background:#0EA5E9;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    margin-left:8px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+.btn-plus:hover {
+    background:#0077b6;
+}
+
+.btn-add-obat {
+    background: #007bff;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: .2s;
+    margin-left: 5px;
+}
+.btn-add-obat:hover {
+    background: #0056b3;
+}
+
+/* Perkecil kolom Qty dan Hapus */
+.tindakan-table th:nth-child(3),
+.tindakan-table td:nth-child(3) {
+    width: 60px !important;
+    text-align: center;
+}
+
+.tindakan-table th:nth-child(5),
+.tindakan-table td:nth-child(5) {
+    width: 70px !important;
+    text-align: center;
+}
+
+/* Rapiin text qty biar center */
+.tindakan-table td.editable {
+    text-align: center;
+}
+
+/* Input Qty kecil */
+.tindakan-table td.editable input[type="number"] {
+    width: 45px;
+    text-align: center;
+}
+
+/* Kolom Kelompok lebih panjang */
+.diagnosa-table td:nth-child(4),
+.diagnosa-table th:nth-child(4) {
+    width: 180px;
+    text-align: center;
+}
+
+/* Style dropdown Kelompok Diagnosa */
+.diagnosa-table select {
+    width: 160px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #b9c8d7;
+    background: #f8fbff;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Kolom Hapus diperkecil */
+.diagnosa-table td:nth-child(5),
+.diagnosa-table th:nth-child(5) {
+    width: 70px;
+    text-align: center;
+}
+
+/* Tombol hapus lebih kompak */
+.diagnosa-table button {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+
+
+.td-field {
+    grid-column: span 1;
+}
+
+
+
+.td-wrapper input {
+    width: 50px;
+    text-align: center;
+}
+
+/* Radio button spacing */
+.section-alergi label {
+    margin-right: 20px;
+}
+
+
+
+
+
+/* Supaya input Suhu, BB, TB seragam */
+#inputSuhu, #inputBB, #inputTB {
+    width: 90px !important;
+}
+
+/* 🔥 SweetAlert muncul di dalam popup SOAP */
+#popupSOAP .swal2-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 999999 !important;
+}
+
+/* Pastikan SweetAlert berada di atas konten popup */
+#popupSOAP .swal2-popup {
+    z-index: 1000000 !important;
+}
+
+
+.soap-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #0054a6;
+}
+
+.soap-section {
+    margin-top: 6px;
+}
+
+.empty-soap {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+}
+.tab-content.active {
+    display: block;
+}
+/* === FIX AUTOCOMPLETE OBAT === */
+.obat-input-wrapper {
+    position: relative;
+    width: 280px;
+}
+
+#dropdownObat {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #c9d3e0;
+    border-radius: 8px;
+    max-height: 210px;
+    overflow-y: auto;
+    display: none;
+    z-index: 100010 !important; /* 🔥 paling atas */
+}
+
+#dropdownObat .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+#dropdownObat .dropdown-item:hover,
+#dropdownObat .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+/* DAFTAR TINDAKAN WIDTH FIX FINAL */
+#tableTindakan {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* No – kecil */
+#tableTindakan th:nth-child(1),
+#tableTindakan td:nth-child(1) {
+    width: 45px !important;
+    text-align: center;
+}
+
+/* Tgl Tindakan – sedang */
+#tableTindakan th:nth-child(2),
+#tableTindakan td:nth-child(2) {
+    width: 150px !important;
+    text-align: center;
+}
+
+/* Nama Tindakan – panjang */
+#tableTindakan th:nth-child(3),
+#tableTindakan td:nth-child(3) {
+    width: auto !important;
+    text-align: left;
+}
+
+/* Dokter – panjang */
+#tableTindakan th:nth-child(4),
+#tableTindakan td:nth-child(4) {
+    width: 250px !important;
+    text-align: left;
+}
+
+/* Qty – kecil */
+#tableTindakan th:nth-child(5),
+#tableTindakan td:nth-child(5) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* Tarif – sedang */
+#tableTindakan th:nth-child(6),
+#tableTindakan td:nth-child(6) {
+    width: 150px !important;
+    text-align: right;
+}
+
+/* Total – sedang */
+#tableTindakan th:nth-child(7),
+#tableTindakan td:nth-child(7) {
+    width: 150px !important;
+    text-align: right;
+}
+
+/* Aksi – kecil */
+#tableTindakan th:nth-child(8),
+#tableTindakan td:nth-child(8) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* Qty Input kecil */
+#tableTindakan input.qty-input {
+    width: 40px;
+    text-align: center;
+}
+
+/* Styling umum input di tabel */
+#tableTindakan td input,
+#tableTindakan td select {
+    width: 100%;
+    height: 32px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+}
+
+/* Input Nama Tindakan */
+#tableTindakan .nama-tindakan-input {
+    text-align: left;
+}
+
+/* Input Dokter (readonly / auto-filled) */
+#tableTindakan .dokter-input[readonly] {
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+}
+
+/* Input qty kecil & center */
+#tableTindakan .qty-input {
+    width: 100%;
+    text-align: center;
+}
+
+/* Input tarif & total — right align */
+#tableTindakan .tarif-input,
+#tableTindakan .total-input {
+    text-align: right;
+}
+
+/* Hilangkan padding pada sel aksi biar pas */
+#tableTindakan td:nth-child(8) {
+    padding: 4px;
+}
+
+/* Button hapus */
+.btn-hapus-tindakan {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 16px;
+}
+.btn-hapus-tindakan:hover {
+    color: #b52b27;
+}
+
+/* Styling umum input di tabel — versi rounded */
+#tableTindakan td input,
+#tableTindakan td select {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;  /* 🔥 Dibulatkan */
+    font-size: 13px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Styling untuk datetime field */
+#tableTindakan td input.input-datetime {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Saat fokus */
+#tableTindakan td input.input-datetime:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+
+
+/* Autocomplete khusus Tindakan */
+.tindakan-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100050; /* paling atas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    display: none;
+}
+
+.tindakan-dropdown .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.tindakan-dropdown .dropdown-item:hover,
+.tindakan-dropdown .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+#tbodyTindakan tr td {
+    position: relative;
+    overflow: visible !important;
+}
+
+
+.total-biaya-container {
+    margin-top: 12px;
+    margin-right: 20px;
+}
+
+/* Seragamkan input tanggal SOAP */
+.soap-date {
+    width: 250px;
+    height: 38px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Agar align dengan label "Tanggal SOAP" */
+.soap-date-label {
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+.soap-actions {
+   position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.soap-actions button {
+    margin-left: 6px;
+    padding: 4px 10px;
+    background: #ddd;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    cursor: pointer;
+}
+
+.soap-actions button:hover {
+    background: #ccc;
+}
+
+.btn-edit-soap img,
+.btn-delete-soap img {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-edit-soap,
+.btn-delete-soap {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-edit-soap:hover img,
+.btn-delete-soap:hover img {
+    transform: scale(1.2);
+}
+.soap-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.soap-icon {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+.soap-icon:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.btn-add-soap-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-add-soap-icon img {
+    width: 23px;
+    height: 23px;
+    margin-left: 5px;
+    margin-bottom: -5px;    /* sedikit turun biar sejajar teks */
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+.btn-add-soap-icon:hover img {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.icon-view-soap {
+    width: 25px;
+    height: 20px;
+    margin-left: 15px;
+    margin-bottom: -3px;    /* sedikit turun biar sejajar teks */
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s ease;
+}
+
+.icon-view-soap:hover {
+    opacity: 1;
+    transform: scale(1.15);
+    transform: scale(1.1);  /* efek hover biar elegan */
+}
+
+
+/* PopUP VIEW SOAP */
+.popup-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    z-index: 99999;
+}
+
+.popup-content.view-soap-content {
+    width: 90%;
+    max-height: 85%;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.soap-view-body .soap-card {
+    margin-bottom: 20px;
+}
+
+.soap-card {
+    position: relative;
+    background: #ffffff;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 3px solid #e6e9f2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    font-size: 14px;
+}
+
+/* =============== FULLSCREEN VIEW SOAP POPUP =============== */
+#viewSOAPPopup.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 40px;
+    z-index: 99999;
+}
+
+.view-soap-content {
+    width: 100%;
+    max-width: 1280px;
+    height: 100vh;
+    background: rgb(15, 57, 174);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+/* Header fixed di atas */
+.view-soap-content .popup-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 10px 0;
+    z-index: 2;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Tombol X kanan atas */
+#btnCloseViewSOAP {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #444;
+}
+
+#btnCloseViewSOAP:hover {
+    color: red;
+}
+
+.view-soap-content .popup-header h2 {
+    margin-left: 5px;
+}
+
+.view-soap-content {
+    max-width: 1400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 12px;
+}
+
+
+
+.soap-loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.75);
+    z-index: 99999; /* 🔥 HARUS PALING TINGGI */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.soap-loading-box {
+    background: #fff;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+.soap-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #ddd;
+  border-top: 3px solid #1e88e5;
+  border-radius: 50%;
+  animation: soap-spin 0.8s linear infinite;
+}
+
+@keyframes soap-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.soap-loading-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.soap-loading-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.status-lunas {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-periksa.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== FORCE POPUP RIWAYAT MUNCUL ===== */
+#popupRiwayat {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+
+#popupRiwayat.hidden {
+    display: none;
+}
+
+/* TD khusus: dua input + slash */
+.td-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.td-wrapper input {
+    width: 70px;
+    text-align: center;
+}
+
+/* Keterangan fisik FULL WIDTH */
+.field-catatan-fisik {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.field-catatan-fisik textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* ===============================
+   FIX PEMERIKSAAN FISIK (FINAL)
+   TANPA SENTUH KETERANGAN FISIK
+================================ */
+
+.form-section .field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* label kiri */
+.form-section .field > label {
+    width: 140px;
+    font-weight: 600;
+    color: #084772;
+}
+
+/* input normal */
+.form-section .field > input {
+    width: 160px;
+}
+
+/* baris TD khusus */
+.form-section .td-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-section .td-wrapper input {
+    width: 70px;
+    text-align: center;
+}
+
+/* ===== 2 KOLOM ===== */
+.form-section .fisik-row {
+    display: flex;
+    gap: 32px;
+}
+
+/* tiap kolom */
+.form-section .fisik-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Keterangan fisik FULL WIDTH — JANGAN DIUBAH LAGI */
+.field-catatan-fisik {
+    grid-column: 1 / -1;
+}
+
+/* ===============================
+   SERAGAMKAN INPUT PEMERIKSAAN FISIK
+   (STYLE SAJA, BUKAN UKURAN)
+=============================== */
+
+.form-section .field input,
+.form-section .td-wrapper input {
+    height: 34px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* focus sama kaya input lain */
+.form-section .field input:focus,
+.form-section .td-wrapper input:focus {
+    outline: none;
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+}
+
+.soap-text {
+  white-space: pre-line;
+}
+
+.link-riwayat-rm {
+  color: #0d6efd;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-riwayat-rm:hover {
+  color: #0a58ca;
+}
+
+.editable-qty {
+    cursor: pointer;
+}
+.editable-qty[data-paid="1"] {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.qty-locked {
+    background-color: #f1f5f9;
+    color: #64748b;
+    text-align: center;
+    cursor: not-allowed;
+    font-weight: 600;
+}
+
+/* 🔥 FIX AUTOCOMPLETE DALAM POPUP SOAP */
+
+#popupSOAP .form-section,
+#popupSOAP .diagnosa-section,
+#popupSOAP .diagnosa-input-wrapper,
+#popupSOAP .tindakan-row-inline {
+    overflow: visible !important;
+}
+
+/* ===============================
+   DIAGNOSA LABEL + INPUT INLINE
+=============================== */
+
+.diagnosa-row-inline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+/* label kiri */
+.diagnosa-row-inline label {
+    min-width: 180px;
+    font-weight: 600;
+    color: #084772;
+    margin-bottom: 0; /* penting */
+}
+
+/* wrapper input */
+.diagnosa-row-inline .diagnosa-input-wrapper {
+    position: relative; /* penting buat autocomplete */
+    flex: 1;
+}
+
+.diagnosa-input-wrapper {
+    position: relative;
+}
+.diag-item.active {
+    background: #e6f0ff;
+}
+
+/* ===============================
+   AUTOCOMPLETE TINDAKAN – SERAGAM
+================================ */
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99999; /* 🔥 WAJIB */
+    background: #fff;
+    border: 1px solid #ddd;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+.autocomplete-dropdown .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.autocomplete-dropdown .dropdown-item:hover,
+.autocomplete-dropdown .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+/* ============================================================
+   HORIZONTAL SCROLL TABLE – RESOLUSI KECIL (AMAN, TIDAK BENTROK)
+============================================================ */
+
+/* Wrapper tabel bisa scroll ke kanan */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* smooth di mobile */
+}
+
+/* Paksa tabel tetap lebar agar scroll muncul */
+.kunjungan-table {
+    min-width: 1150px; /* sesuaikan dengan jumlah kolom */
+}
+
+/* Scrollbar cantik (opsional, aman) */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #084772;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #e6eef6;
+}
+
+/* ================= FIX AUTOCOMPLETE RACIKAN ================= */
+.diagnosa-input-wrapper {
+    position: relative; /* 🔥 WAJIB */
+}
+
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 99999; /* 🔥 di atas tabel */
+    background: #fff;
+}
+
+.col-signa {
+    text-align: center;
+    font-weight: 500;
+}
+
+.lab-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lab-list-btn {
+    height: 36px;
+    min-width: 36px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.lab-list-btn:hover {
+    background: #e9ecef;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 GROUP */
+  gap: 16px;
+}
+
+/* tiap kelompok */
+.lab-group {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fafafa;
+}
+
+/* judul kelompok */
+.lab-group h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+/* item lab */
+.lab-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.lab-item:hover {
+  background: #e0f2fe;
+}
+
+/* TABEL ORDER LAB */
+/* =======================
+   TABLE ORDER LAB (FINAL FIX)
+======================= */
+/* ======================
+   TABLE LAB – FINAL FIX
+====================== */
+
+#tableLab {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* RESET padding default yang bikin kolom melebar */
+#tableLab th,
+#tableLab td {
+    padding: 8px 6px;
+}
+
+/* No */
+#tableLab th:nth-child(1),
+#tableLab td:nth-child(1) {
+    width: 5%;
+    text-align: center;
+}
+
+/* Kelompok — HARUS PENDEK */
+#tableLab th:nth-child(2),
+#tableLab td:nth-child(2) {
+    width: 18%;                 /* 🔥 INI KUNCI */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Nama Pemeriksaan — MAKAN RUANG */
+#tableLab th:nth-child(3),
+#tableLab td:nth-child(3) {
+    width: 67%;                 /* 🔥 PANJANG DI SINI */
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Hapus */
+#tableLab th:nth-child(4),
+#tableLab td:nth-child(4) {
+    width: 8%;
+    text-align: center;
+}
+
+

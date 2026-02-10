@@ -1,0 +1,343 @@
+/* ============================================================
+   GLOBAL STYLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP CONTROLS
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.top-controls input {
+    padding: 10px 14px;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    width: 220px;
+    transition: 0.25s;
+}
+
+.top-controls input:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* BUTTON: ADD ICON */
+.btn-add-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.btn-add-icon img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+}
+.btn-add-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* ============================================================
+   TABLE CONTAINER
+============================================================ */
+.table-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+/* ============================================================
+   TABLE STYLE
+============================================================ */
+.users-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+/* HEADER */
+.users-table thead th {
+    padding: 12px;
+    background: #084772;
+    color: white;
+}
+
+/* ROUNDED HEADER */
+.users-table thead th:first-child {
+    border-top-left-radius: 20px;
+}
+.users-table thead th:last-child {
+    border-top-right-radius: 20px;
+}
+
+/* BODY */
+.users-table tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.users-table tbody tr:hover {
+    background: #f4faff;
+}
+
+/* STATUS BADGE */
+.status-active {
+    background: #22c55e;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.status-nonactive {
+    background: #ef4444;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+/* ACTION BUTTONS */
+.btn-action {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+}
+.btn-action img {
+    width: 18px;
+    opacity: 0.85;
+    transition: 0.15s;
+}
+.btn-action:hover img {
+    transform: scale(1.25);
+    opacity: 1;
+}
+
+/* ============================================================
+   MODAL DESIGN PREMIUM
+============================================================ */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.50);
+    backdrop-filter: blur(4px);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    width: 430px;
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+    animation: fadeUp 0.28s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-box h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FORM GRID (LABEL KIRI - INPUT KANAN)
+============================================================ */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-row label {
+    width: 110px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-row input,
+.form-row select {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    transition: 0.25s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* ACTION BUTTONS FULL ROW */
+.modal-actions-full {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.btn-save {
+    padding: 10px 14px;
+    background: #0EA5E9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-save:hover {
+    background: #0284C7;
+}
+
+.btn-cancel {
+    padding: 10px 14px;
+    background: #ddd;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-cancel:hover {
+    background: #c9c9c9;
+}
+
+/* ============================================================
+   RESPONSIVE — TAMPILAN ANDROID / HP
+============================================================ */
+@media (max-width: 768px) {
+
+    /* === Sidebar jadi lebih kecil === */
+    .sidebar {
+        width: 190px !important;
+    }
+
+    /* === Konten utama geser turun === */
+    .content-wrapper {
+        margin-left: 190px !important;
+        padding: 12px !important;
+    }
+
+    /* === Title lebih kecil === */
+    .page-title {
+        font-size: 18px;
+    }
+
+    /* === Input filter memenuhi layar === */
+    .top-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .top-controls input {
+        width: 100%;
+    }
+
+    /* === Table container mengecil === */
+    .table-container {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    /* === Table scroll agar tidak pecah === */
+    .users-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* === Kolom aksi di HP diperkecil === */
+    .users-table th:last-child,
+    .users-table td:last-child {
+        width: 55px !important;
+        text-align: center;
+    }
+
+    /* === Modal mengecil otomatis === */
+    .modal-box {
+        width: 92%;
+        padding: 20px;
+    }
+
+    /* === Grid form di modal dipaksa satu kolom === */
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-actions-full {
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+/* ===== Untuk layar sangat kecil (HP 320-390px) ===== */
+@media (max-width: 420px) {
+
+    .sidebar {
+        width: 160px !important;
+    }
+
+    .content-wrapper {
+        margin-left: 160px !important;
+    }
+
+    .top-controls input {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .btn-add-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .users-table thead th {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .users-table tbody td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}

@@ -1,0 +1,299 @@
+/* =========================
+   TITLE
+========================= */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* =========================
+   TOP FILTER BAR
+========================= */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* BUTTON FILTER */
+.btn-filter {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: #0EA5E9;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.btn-filter:hover {
+    background: #0284C7;
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+.kunjungan-table {
+    width: 100%;
+    table-layout: fixed;      /* 🔥 INI WAJIB */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+
+/* Header */
+.kunjungan-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+}
+
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 16px;
+}
+
+/* Body */
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+}
+
+.kunjungan-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+.kunjungan-table th,
+.kunjungan-table td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.kunjungan-table th:last-child,
+.kunjungan-table td:last-child {
+    width: 120px;
+    text-align: center;
+}
+/* 4 kolom sebelum Aksi */
+.kunjungan-table th:nth-last-child(5),
+.kunjungan-table td:nth-last-child(5),
+.kunjungan-table th:nth-last-child(4),
+.kunjungan-table td:nth-last-child(4),
+.kunjungan-table th:nth-last-child(3),
+.kunjungan-table td:nth-last-child(3),
+.kunjungan-table th:nth-last-child(2),
+.kunjungan-table td:nth-last-child(2) {
+    width: 120px;
+    text-align: center;
+}
+
+.kunjungan-table thead th:last-child {
+    text-align: center;
+}
+
+
+/* Status Badge */
+.badge-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-new {
+    background: #0EA5E9;
+    color: #fff;
+}
+
+.badge-old {
+    background: #22c55e;
+    color: #fff;
+}
+
+.badge-cancel {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* =========================
+   ACTION BUTTON ICONS
+========================= */
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+
+.btn-action {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 3px;
+}
+.btn-action img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.85;
+    transition: 0.12s;
+}
+.btn-action:hover img {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* Empty state */
+.empty-state {
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+@media (max-width: 768px) {
+    .top-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-group {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    #filterSearch {
+        width: 100%;
+    }
+
+    .table-container {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .kunjungan-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+/* ============================================================
+   FILTER SELECT (Combo Ruangan / Dokter / Penjamin)
+============================================================ */
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 225px;  /* supaya gak terlalu pendek */
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.20);
+}
+
+.filter-select:hover {
+    border-color: #0EA5E9;
+}
+
+/* Group wrapper dropdown */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 3px;
+    margin-left: 53px;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .filter-box {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+}
+
+.btn-export {
+    background: #1E9E64;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    transition: 0.2s;
+}
+
+.btn-export:hover {
+    background: #158353;
+    transform: translateY(-1px);
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Health Digital</title>
+
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pilih_modul.css') }}">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2 class="page-title">Halo {{ session['display_name'] }}, Silahkan Pilih Modul:</h2>
+
+  <form method="GET" action="{{ url_for('auth.logout') }}" class="logout-form">
+    <button type="submit" class="logout-icon-btn">
+        <img src="{{ url_for('static', filename='icons/logout.png') }}" alt="Logout">
+        <span class="logout-tooltip">Logout</span>
+    </button>
+</form>
+</form>
+</div>
+
+<!-- MODULE CONTAINER -->
+<div class="module-container">
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% for grup in modul_grup %}
+    <div class="module-group">
+
+        <h3>{{ grup }}</h3>
+
+        <div class="module-grid">
+
+            {% for modul in modul_user %}
+                {% if modul.grup == grup %}
+
+                <form method="POST">
+                    <input type="hidden" name="modul" value="{{ modul.modul_nama|lower }}">
+
+                    <button type="submit" class="module-btn">
+                        <img src="{{ url_for('static', filename='icons/' ~ modul.icon) }}" alt="{{ modul.modul_nama }}">
+                        <span class="tooltip">Buka modul {{ modul.modul_nama }}</span>
+
+                        <!-- LABEL di dalam tombol supaya posisi center -->
+                        <div class="modul-label">{{ modul.modul_nama }}</div>
+                    </button>
+
+                </form>
+
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

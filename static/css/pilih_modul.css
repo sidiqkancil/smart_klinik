@@ -1,0 +1,189 @@
+/* ===== BODY ===== */
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('../images/background.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 700px;
+    max-width: 90%;
+    margin: 30px auto 10px auto;
+}
+h2.page-title {
+    color: #000;
+    font-size: 28px;
+    margin: 0;
+}
+.logout-btn {
+    background: #0b7dda;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.logout-btn:hover { background: #045a8d; }
+
+/* ===== MODULE CONTAINER ===== */
+.module-container {
+    background: rgba(246,248,246,0.25);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 700px;
+    max-width: 90%;
+    margin: 0 auto 30px auto;
+    border: 2px solid #0b7dda;
+}
+.error {
+    background: rgba(255,0,0,0.25);
+    color: darkred;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,0,0,0.4);
+}
+
+/* ===== MODULE GROUP ===== */
+.module-group { margin-top: 20px; }
+.module-group h3 {
+    margin-bottom: 15px;
+    color: #000;
+    text-align: left;
+    font-size: 20px;
+}
+
+/* ===== MODULE GRID ===== */
+.module-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px; /* jarak antar modul */
+}
+
+/* ===== MODULE BUTTON (Diperkecil) ===== */
+.module-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(246,248,246,0.2);
+    border: 1px solid #0b7dda;
+    border-radius: 12px;
+    padding: 10px;                    /* dari 15px -> 10px */
+    width: 100px;                     /* dari 120px -> 100px */
+    height: 100px;                    /* dari 120px -> 100px */
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.25s ease;
+}
+
+.module-btn:hover {
+    background: rgba(42,157,143,0.3);
+    transform: scale(1.07);          /* agar tetap elegan */
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* ===== ICON DIPERKECIL ===== */
+.module-btn img {
+    width: 48px;                      /* dari 60px -> 48px */
+    height: 48px;
+    margin-bottom: 6px;               /* mengecilkan jarak */
+    transition: transform 0.3s ease;
+}
+
+.module-btn:hover img {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+/* ===== LABEL (dirapatkan ke icon) ===== */
+.module-label {
+    margin-top: 4px;                  /* dari 8–10px → jadi 4px */
+    font-size: 14px;                  /* tetap terbaca */
+    font-weight: bold;
+    text-align: center;
+    color: #111;
+}
+
+/* ===== TOOLTIP ===== */
+.tooltip {
+    position: absolute;
+    bottom: 110px; /* supaya tooltip tetap di atas icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.module-btn:hover .tooltip { opacity: 1; }
+
+
+.logout-form {
+    margin: 0;
+    padding: 0;
+}
+
+.logout-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.logout-icon-btn img {
+    width: 40px;      /* atur ukuran icon */
+    height: 40px;
+    transition: transform 0.2s ease;
+}
+
+.logout-icon-btn img:hover {
+    transform: scale(1.15);
+}
+
+/* --- Tooltip Logout --- */
+.logout-icon-btn {
+    position: relative;
+}
+
+.logout-tooltip {
+    position: absolute;
+    bottom: -35px; /* posisi tooltip di bawah icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+    z-index: 20;
+}
+
+/* Muncul saat hover */
+.logout-icon-btn:hover .logout-tooltip {
+    opacity: 1;
+}

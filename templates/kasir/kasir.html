@@ -1,0 +1,19 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kasir/kasir.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Modul kasir</h2>
+
+<div class="info-card">
+    <h3>Selamat datang di Modul Kasir</h3>
+    <p>
+        Pada halaman ini Anda dapat mengelola proses Transaksi pasien.
+        Silakan pilih menu yang tersedia di sidebar.
+    </p>
+</div>
+
+{% endblock %}

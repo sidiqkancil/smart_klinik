@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ modul_nama }} | Smart Health Digital</title>
+
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base_modul.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{% block extra_css %}{% endblock %}
+</head>
+{% block extra_js %}{% endblock %}
+
+<body>
+
+<div id="hover-area"></div>
+
+<!-- ========================= SIDEBAR ========================= -->
+<div class="sidebar" id="sidebar">
+    <h2>{{ modul_nama }}</h2>
+
+    {% set current = request.endpoint %}
+    {% set groups = menu_modul | map(attribute='menu_group') | unique | list %}
+
+    {% for group in groups %}
+    <div class="menu-group">
+        <h3>{{ group }}</h3>
+
+        {% for menu in menu_modul if menu.menu_group == group %}
+        <a href="{{ url_for(menu.route) }}"
+           class="menu-item {% if current == menu.route %}active{% endif %}"
+           data-tooltip="{{ menu.menu_nama }}">
+            <img src="{{ url_for('static', filename='icons/' ~ menu.icon) }}">
+            <span>{{ menu.menu_nama }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ========================= MAIN ========================= -->
+<div class="main" id="main">
+
+    <div class="topbar">
+        <div class="topbar-left">
+
+            <button class="icon-btn" id="compactBtn" data-tooltip="Compact Sidebar">
+                <img src="{{ url_for('static', filename='icons/chevrons-left.png') }}">
+            </button>
+
+            <button class="icon-btn" id="darkModeToggle" data-tooltip="Dark Mode">
+                <img src="{{ url_for('static', filename='icons/moon.png') }}">
+            </button>
+
+            <h2 class="topbar-title">{{ modul_nama }}</h2>
+        </div>
+
+        <div class="topbar-right">
+            <span>Halo, <b>{{ session['display_name'] }}</b></span>
+
+            <button class="icon-btn" data-tooltip="Menu Utama"
+                onclick="window.location='{{ url_for('auth.after_login') }}'">
+                <img src="{{ url_for('static', filename='icons/home.png') }}">
+            </button>
+
+            <button class="icon-btn" data-tooltip="Logout"
+                onclick="window.location='{{ url_for('auth.logout') }}'">
+                <img src="{{ url_for('static', filename='icons/logout.png') }}">
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="brand-logo">
+        <img src="{{ url_for('static', filename='icons/SmartHealth.png') }}">
+    </div>
+
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script src="{{ url_for('static', filename='js/ui_modul.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

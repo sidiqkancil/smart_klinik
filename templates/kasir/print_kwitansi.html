@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Print Kwitansi</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .kw-title {
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .kw-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .kw-left,
+    .kw-right {
+        width: 48%;
+    }
+
+    .kw-row {
+        display: flex;
+        margin-bottom: 4px;
+    }
+
+    .kw-label {
+        width: 120px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #000;
+        margin: 10px 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 4px 0;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+    .terbilang {
+        font-size: 32pt;   /* naikkan dari default */
+        font-weight: bold;
+        padding-top: 6px;
+    }
+     /* 🔥 PRINT MODE */
+    @media print {
+        .terbilang {
+            font-size: 22pt;   /* ⬅️ PAKAI pt, BUKAN px */
+            font-weight: bold;
+        }
+    }
+</style>
+
+</head>
+
+<body onload="window.print()">
+
+    <div class="center kw-title">
+    KWITANSI PEMBAYARAN
+</div>
+
+<div class="kw-header">
+    <!-- KIRI -->
+    <div class="kw-left">
+        <div class="kw-row">
+            <div class="kw-label">No Pembayaran</div>
+            <div>: {{ header[0] }}</div>
+        </div>
+        <div class="kw-row">
+            <div class="kw-label">Nama Pasien</div>
+            <div>: {{ header[2] }}</div>
+        </div>
+        <div class="kw-row">
+            <div class="kw-label">No RM</div>
+            <div>: {{ header[3] }}</div>
+        </div>
+    </div>
+
+    <!-- KANAN -->
+    <div class="kw-right">
+        <div class="kw-row">
+            <div class="kw-label">Tanggal</div>
+            <div>: {{ header[1].strftime('%d-%m-%Y %H:%M') }}</div>
+        </div>
+        <div class="kw-row">
+            <div class="kw-label">No Kunjungan</div>
+            <div>: {{ header[4] }}</div>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+
+    <!-- METODE PEMBAYARAN -->
+    <b>Metode Pembayaran</b>
+    <table>
+        {% for m in metode %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+            <td class="text-right">
+                Rp {{ "{:,.2f}".format(m[2]) }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <!-- TOTAL -->
+    <table>
+        <tr>
+            <td><b>Total Bayar</b></td>
+            <td class="text-right">
+                <b>Rp {{ "{:,.2f}".format(header[5]) }}</b>
+            </td>
+        </tr>
+    </table>
+
+    <table style="margin-top:4px;">
+    <tr>
+        <td colspan="2">
+            <i>Terbilang :</i>
+            <b><i>{{ terbilang }}</i></b>
+        </td>
+    </tr>
+</table>
+    <br><br>
+    <div class="center">
+        Terima kasih
+    </div>
+</body>
+</html>

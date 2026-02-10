@@ -1,0 +1,930 @@
+/* ============================================================
+   PAGE TITLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP FILTER BAR
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"],
+#filterSearch,
+.filter-select {
+    padding: 7px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+    transition: 0.25s;
+}
+
+#filterSearch {
+    width: 230px;
+}
+
+.filter-select {
+    min-width: 180px;
+}
+
+.filter-group input:focus,
+#filterSearch:focus,
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.22);
+}
+
+/* ============================================================
+   TABLE CONTAINER
+============================================================ */
+.table-container {
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+/* ============================================================
+   E-RESEP TABLE
+============================================================ */
+.eresep-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.eresep-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.eresep-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+.eresep-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.eresep-table tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e2e2;
+    vertical-align: middle;
+}
+
+.eresep-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ============================================================
+   STATUS BADGE
+============================================================ */
+.status-badge {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.status-ANTRIAN {
+    background: #007bff;
+}
+.status-PROSES {
+    background: #ffc107;
+    color: #000;
+}
+.status-SELESAI {
+    background: #28a745;
+}
+.status-BATAL {
+    background: #dc3545;
+}
+
+/* ============================================================
+   TOMBOL AKSI
+============================================================ */
+.btn-aksi {
+    border: none;
+    cursor: pointer;
+    background: none;
+    font-size: 18px;
+    padding: 4px;
+    transition: .15s;
+}
+
+.btn-aksi:hover {
+    transform: scale(1.25);
+}
+/* ===== ICON AKSI ===== */
+.action-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin: 0 4px;
+    vertical-align: middle;
+}
+
+.action-icon:hover {
+    transform: scale(1.15);
+    opacity: 0.85;
+}
+
+/* ===== TABLE ALIGNMENT ===== */
+.eresep-table th,
+.eresep-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px 10px;
+}
+
+/* Kolom nomor */
+.eresep-table th:nth-child(1),
+.eresep-table td:nth-child(1) {
+    width: 20px;        /* bisa 60–80px */
+    max-width: 20px;
+    text-align: center;
+    font-weight: 300;
+}
+/* Kolom Ruangan tgl */
+.eresep-table th:nth-child(2),
+.eresep-table td:nth-child(2) {
+    width: 120px;        /* bisa 60–80px */
+    max-width: 120px;
+    text-align: center;
+    font-weight: 300;
+}
+/* Kolom Ruangan Asal */
+.eresep-table th:nth-child(3),
+.eresep-table td:nth-child(3) {
+    width: 100px;        /* bisa 60–80px */
+    max-width: 100px;
+    text-align: center;
+    font-weight: 300;
+}
+/* Kolom Ruangan Tujuan */
+.eresep-table th:nth-child(4),
+.eresep-table td:nth-child(4) {
+    width: 80px;        /* bisa 60–80px */
+    max-width: 80px;
+    text-align: center;
+    font-weight: 300;
+}
+/* Kolom Ruangan tgl */
+.eresep-table th:nth-child(6),
+.eresep-table td:nth-child(6) {
+    width: 150px;        /* bisa 60–80px */
+    max-width: 150px;
+    text-align: center;
+    font-weight: 300;
+}
+
+/* Nomor rm */
+.eresep-table th:nth-child(7),
+.eresep-table td:nth-child(7) {
+    width: 80px;        /* bisa 60–80px */
+    max-width: 80px;
+    text-align: center;
+    font-weight: 300;
+}
+/* Kolom Dokter */
+.eresep-table th:nth-child(9),
+.eresep-table td:nth-child(9) {
+    width: 200px;        /* bisa 60–80px */
+    max-width: 200px;
+    text-align: center;
+    font-weight: 300;
+}
+
+
+
+.popup-overlay.hidden {
+    display: none;
+}
+
+.popup-content {
+    background: #fff;
+    width: 800px;
+    max-height: 90vh;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.popup-body {
+    padding: 14px 20px;   /* kiri kanan lebih lega */
+    overflow-y: auto;
+    flex: 1;
+}
+
+
+.popup-footer {
+    padding: 12px 16px;
+    text-align: right;
+}
+
+.table-obat {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;   /* 🔥 KUNCI */
+}
+
+.table-obat th,
+.table-obat td {
+    padding: 6px;
+    border-bottom: 1px solid #ddd;
+}
+
+.popup-penjualan {
+    width: 85%;
+    max-width: 17 kan00px;
+    min-height: 850px;
+
+    background: #fff;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* 🔥 PENTING */
+
+    padding: 16px;
+    z-index: 9999;
+}
+
+
+.popup-overlay.hidden {
+    display: none;
+}
+
+.popup-content.popup-penjualan {
+    background: #fff;
+    width: 95%;
+    max-width: 1400px;
+    max-height: 90vh;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-header {
+    background: #274e78;
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.popup-header .close-btn {
+    background: #ffffff;
+    border: none;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;   /* 🔥 bikin bulet, tidak kaku */
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+}
+
+
+
+.penjualan-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;          /* ⬅️ dari 24px ke 12px */
+    margin-bottom: 14px;
+}
+
+
+.header-left,
+.header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr; /* lebih pendek */
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px; /* ⬅️ tambahan */
+}
+.form-row textarea {
+    min-height: 48px;
+    resize: vertical;
+}
+
+
+.form-row label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 13px;
+}
+
+.checkbox-row {
+    grid-template-columns: 1fr;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto auto; /* ⬅️ JANGAN 1fr */
+    align-items: center;
+    justify-content: flex-start;           /* ⬅️ RAPAT KE KIRI */
+
+    column-gap: 32px;                      /* jarak wajar */
+    padding: 8px 20px;
+
+    border-bottom: 1px solid #ddd;
+    background: #f9fbfd;
+    font-size: 13px;
+
+    width: fit-content;                    /* ⬅️ KUNCI UTAMA */
+    max-width: 300%;
+}
+
+
+.info-grid > div {
+    white-space: nowrap;
+}
+
+
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 12px;
+}
+
+.table-obat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.table-obat th,
+.table-obat td {
+    border-bottom: 1px solid #ddd;
+    padding: 6px;
+    white-space: nowrap;
+}
+
+.table-obat th {
+    background: #f4f6f8;
+    font-weight: 600;
+}
+
+
+.grand-total {
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.popup-footer {
+    padding: 10px 16px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.info-grid + .popup-body {
+    padding-top: 12px;
+}
+
+.header-left input,
+.header-left textarea,
+.header-right input {
+    max-width: 420px;   /* ⬅️ ini kunci */
+}
+
+.penjualan-header {
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+}
+
+/* === FORM INPUT ROUNDED === */
+.form-row input,
+.form-row textarea {
+    border-radius: 8px;           /* bulet tapi tetap profesional */
+    border: 1px solid #cfcfcf;
+    padding: 6px 10px;
+    font-size: 13px;
+    transition: all .2s ease;
+}
+
+/* Hover */
+.form-row input:hover,
+.form-row textarea:hover {
+    border-color: #9bb7d4;
+}
+
+/* Focus (klik) */
+.form-row input:focus,
+.form-row textarea:focus {
+    outline: none;
+    border-color: #1f4f7a;
+    box-shadow: 0 0 0 2px rgba(31,79,122,0.15);
+}
+
+/* Textarea biar nggak kaku */
+.form-row textarea {
+    border-radius: 10px;
+}
+/* =============================
+   BATASI PANJANG INPUT FORM
+============================= */
+.header-left input,
+.header-left textarea,
+.header-right input {
+    max-width: 150px;     /* ← atur ini */
+    width: 100%;
+}
+
+/* textarea biar proporsional */
+.header-left textarea {
+    max-width: 400px;
+}
+
+.stok-habis {
+    background-color: #ffe5e5; /* merah muda, lembut */
+}
+
+.autocomplete-list {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 9999;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.autocomplete-list div {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.autocomplete-list div:hover {
+    background: #f1f1f1;
+}
+
+.stok-habis {
+    background-color: #ffe5e5;
+}
+
+.obat-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 180px;
+    overflow-y: auto;
+
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    z-index: 9999;
+
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.autocomplete-list div {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.autocomplete-list div:hover {
+    background-color: #f0f0f0;
+}
+
+.autocomplete-list div.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* 🔥 AUTOCOMPLETE OBAT HARUS DI ATAS MODAL */
+.autocomplete-list {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    font-size: 13px;          /* 🔥 PENTING */
+}
+
+
+.autocomplete-list {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    font-size: 13px;          /* 🔥 PENTING */
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+/* 🔥 PAKSA SWEETALERT SELALU DI DEPAN */
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+/* WRAPPER tombol + */
+.tambah-baris-wrapper {
+    margin: 8px 0 12px;
+    display: flex;
+    justify-content: center;
+}
+
+/* TOMBOL + */
+.btn-tambah-baris {
+    width: 32px;
+    height: 32px;
+    line-height: 30px;
+
+    border-radius: 50%;
+    border: 1px dashed #999;
+    background: #f8f9fa;
+
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+/* HOVER */
+.btn-tambah-baris:hover {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+/* AKTIF (klik) */
+.btn-tambah-baris:active {
+    transform: scale(0.95);
+}
+
+/* Tombol + sejajar kanan (header kanan) */
+.tambah-baris-wrapper.kanan {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 80px;   /* naikkan / turunkan angka ini */
+}
+
+/* =========================
+   INPUT DI TABEL OBAT
+========================= */
+.table-obat input[type="number"],
+.table-obat input[type="text"] {
+    border-radius: 8px;              /* ⬅️ bikin bulat halus */
+    border: 1px solid #cfcfcf;
+    padding: 4px 6px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.table-obat input[type="number"]:hover,
+.table-obat input[type="text"]:hover {
+    border-color: #9bb7d4;
+}
+
+/* Focus */
+.table-obat input[type="number"]:focus,
+.table-obat input[type="text"]:focus {
+    outline: none;
+    border-color: #1f4f7a;
+    box-shadow: 0 0 0 2px rgba(31,79,122,0.15);
+}
+
+/* =========================
+   KOLOM OBAT (LEBIH PANJANG)
+========================= */
+
+/* Kolom pertama (Obat) */
+.table-obat th:first-child,
+.table-obat td:first-child {
+    width: 200px;          /* ⬅️ atur sesuai selera: 300–380px */
+    min-width: 200px;
+}
+/* Input nama obat full lebar kolom */
+.table-obat td:first-child .input-obat {
+    width: 100%;
+}
+
+/* =========================
+   KOLOM SIGNA LEBIH PANJANG
+========================= */
+
+/* =========================
+   KOLOM SIGNA (FINAL)
+========================= */
+
+/* Input Signa full lebar */
+.table-obat td.col-signa .input-signa {
+    width: 100%;
+    text-align: left;
+}
+
+.table-obat th.col-signa,
+.table-obat td.col-signa {
+    width: 150px;      /* boleh 200–260px */
+    min-width: 150px;
+    white-space: normal; /* ⬅️ INI KUNCI: BOLEH WRAP */
+}
+
+/* =========================
+   KOLOM SUBTOTAL (ANTI DEMPET)
+========================= */
+.table-obat th.col-subtotal,
+.table-obat td.col-subtotal {
+    width: 120px;
+    min-width: 120px;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* =========================
+   GRID PENJUALAN OBAT (ROUNDED)
+========================= */
+
+/* Bungkus tabel jadi card */
+.table-wrapper {
+    border-radius: 14px;          /* 🔥 bulet utama */
+    overflow: hidden;             /* 🔑 wajib biar sudut rapi */
+    border: 1px solid #e3e8ef;
+    background: #ffffff;
+}
+
+/* Header tabel */
+.table-obat thead th {
+    background: #f1f5f9;          /* lebih soft */
+    font-weight: 600;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Sudut header kiri & kanan */
+.table-obat thead th:first-child {
+    border-top-left-radius: 14px;
+}
+.table-obat thead th:last-child {
+    border-top-right-radius: 14px;
+}
+
+/* Baris body */
+.table-obat tbody tr {
+    transition: background 0.15s ease;
+}
+
+/* Hover baris (lembut, tidak kasar) */
+.table-obat tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Cell tabel */
+.table-obat td {
+    border-bottom: 1px solid #edf2f7;
+}
+/* =========================
+   KOLOM QTY (ANTI PANJANG)
+========================= */
+
+/* Qty Resep */
+.table-obat th.col-qty-resep,
+.table-obat td.col-qty-resep {
+    width: 70px;
+    min-width: 70px;
+    text-align: center;
+}
+
+/* Qty Dilayani */
+.table-obat th.col-qty,
+.table-obat td.col-qty {
+    width: 80px;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Input qty diperkecil */
+.table-obat td.col-qty input,
+.table-obat td.col-qty-resep input {
+    width: 60px;
+    text-align: center;
+}
+
+/* =========================
+   TOTAL BOX DI KANAN (FINAL)
+========================= */
+
+.total-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.total-box {
+    width: 320px;
+    font-size: 13px;
+}
+
+.total-box .row {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.total-box .value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.total-box .grand-total {
+    margin-top: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    border-top: 1px dashed #ccc;
+    padding-top: 6px;
+}
+
+/* 🔥 HIGHLIGHT BARIS ERROR SAAT VALIDASI */
+.tr-error-highlight {
+    animation: shakeRow 0.35s ease-in-out 2;
+    outline: 2px solid #dc3545;
+    outline-offset: -2px;
+}
+
+/* efek goyang halus */
+@keyframes shakeRow {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(-4px); }
+    50%  { transform: translateX(4px); }
+    75%  { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+.racikan-detail-scroll {
+    max-height: 220px;   /* boleh 180–300 */
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+/* =========================
+   ICON HAPUS RACIKAN (SAMA KAYA ATAS)
+========================= */
+.hapus-racikan {
+    cursor: pointer;
+    color: #dc3545;          /* merah */
+    font-weight: bold;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.hapus-racikan:hover {
+    opacity: 0.75;
+    transform: scale(1.1);
+}
+
+
+/* ===============================
+   FIX KOLOM RACIKAN (AMAN)
+   TANPA RUSAK LAYOUT
+================================ */
+
+/* Samakan alignment racikan dengan non-racikan */
+.racikan-row td {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Angka rata kanan (ikut non-racikan) */
+
+
+.racikan-row .subtotal-racikan {
+    text-align: right;
+}
+
+/* Angka persen rata tengah */
+.racikan-row .diskon-persen-racikan,
+.racikan-row .ppn-persen-racikan,
+.racikan-row .qty-racikan{
+    text-align: center;
+}
+
+
+.racikan-row .harga-satuan-racikan,
+.racikan-row .harga-racikan,
+.racikan-row .ppn-rp-racikan,
+.racikan-row .diskon-rp-racikan
+{
+    text-align: left;
+}
+
+
+/* =========================
+   PERKECIL INPUT RACIKAN
+========================= */
+
+/* Qty (R) = kolom ke-3 di tabel detail racikan */
+.racikan-detail-scroll table td:nth-child(4) input {
+    width: 60px;
+    text-align: center;
+}
+
+/* Diskon % (R) = kolom ke-7 di tabel detail racikan */
+.racikan-detail-scroll table td:nth-child(8) input {
+    width: 60px;
+    text-align: center;
+}
+
+/* =========================
+   KOLOM NAMA OBAT RACIKAN
+========================= */
+
+/* kolom pertama tabel detail racikan */
+.racikan-detail-row table td:first-child,
+.racikan-detail-row table th:first-child {
+    width: 380px;        /* bebas: 320–450px */
+    min-width: 380px;
+}
+
+/* input nama obat racikan */
+.input-obat-racikan {
+    width: 100%;
+    min-width: 360px;
+    box-sizing: border-box;
+}
+
+.qty-resep-racikan {
+    font-weight: 600;
+    color: #555;
+}
+

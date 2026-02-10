@@ -1,0 +1,46 @@
+{% extends "layouts/base_display.html" %}
+
+{% block content %}
+
+<div class="container-display">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>DISPLAY ANTRIAN KLINIK</h1>
+    </div>
+
+    <div class="container-row">
+
+    <!-- Kolom KIRI : Daftar Antrian -->
+    <div class="box-next">
+        <div class="next-title">Antrian Menunggu</div>
+        <div id="nextList" class="next-container"></div>
+    </div>
+
+    <!-- Kolom KANAN : Sedang Dipanggil -->
+    <div class="box-now show-info">
+    <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='video/antrian.mp4') }}" type="video/mp4">
+    </video>
+
+        <div class="label">Sedang Dipanggil</div>
+        <div id="nowNumber" class="number-big">--</div>
+        <div id="nowNama" class="now-nama">-</div>
+        <div id="nowRM" class="now-rm">-</div>
+        <div id="nowRuangan" class="ruangan-name">Ruangan -</div>
+        <div id="nowDokter" class="now-nama">-</div>
+    </div>
+
+</div>
+<div class="running-text">
+    <div class="marquee">
+        Smart Health Digital — Harap Menunggu Antrian Anda Di Panggil — Terima Kasih Atas Kesabaran Anda
+    </div>
+</div>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='js/klinik/display_antrian/display_antrian.js') }}"></script>
+
+{% endblock %}

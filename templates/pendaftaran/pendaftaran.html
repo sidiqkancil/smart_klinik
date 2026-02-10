@@ -1,0 +1,93 @@
+    {% extends "layouts/base_modul.html" %}
+
+    {% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/pendaftaran.css') }}">
+    {% endblock %}
+    {% block extra_js %}
+    <script src="{{ url_for('static', filename='js/pendaftaran/dashboard.js') }}"></script>
+    {% endblock %}
+
+    {% block content %}
+
+
+    <!-- INFO CARD (TETAP) -->
+    <div class="info-card">
+        <h3>Selamat datang di Modul Pendaftaran</h3>
+        <p>
+            Pada halaman ini Anda dapat mengelola proses pendaftaran pasien.
+            Silakan pilih menu yang tersedia di sidebar.
+        </p>
+    </div>
+
+    <!-- DASHBOARD UI (TAMBAHAN, UI SAJA) -->
+    <div class="dashboard-ui mt-4">
+
+        <!-- SUMMARY CARDS -->
+        <!-- SUMMARY CARDS -->
+    <div class="summary-wrapper mb-4">
+
+        <div class="summary-card">
+            <div class="summary-icon">🧾</div>
+            <span class="summary-title">Total Pendaftaran</span>
+            <h2 class="summary-value" id="totalPendaftaran">0</h2>
+            <div class="summary-period">30 Hari Terakhir</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">👤</div>
+            <span class="summary-title">Pasien Baru</span>
+            <h2 class="summary-value" id="pasienBaru">0</h2>
+            <div class="summary-period">30 Hari Terakhir</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">🔁</div>
+            <span class="summary-title">Pasien Lama</span>
+            <h2 class="summary-value" id="pasienLama">0</h2>
+            <div class="summary-period">30 Hari Terakhir</div>
+        </div>
+
+    </div>
+
+    <div class="card dashboard-card mb-4">
+        <div class="card-header-custom">
+            Komposisi & Kunjungan Pasien <span>30 Hari Terakhir</span>
+        </div>
+
+        <div class="card-body">
+
+            <div class="donut-flex">
+
+                <div class="donut-box">
+                    <canvas id="chartKomposisi"></canvas>
+                </div>
+
+                <div class="donut-box">
+                    <canvas id="chartDaerah"></canvas>
+                </div>
+
+                <div class="donut-box">
+                    <canvas id="chartPenjamin"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================
+        ROW: LINE CHART (FULL WIDTH)
+        ========================= -->
+    <div class="card dashboard-card mb-4">
+        <div class="card-header-custom">
+            Trend Pendaftaran <span>30 Hari Terakhir</span>
+        </div>
+        <div class="card-body">
+            <canvas id="chartTrend" height="70"></canvas>
+        </div>
+    </div>
+
+
+    </div>
+
+    {% endblock %}

@@ -1,0 +1,347 @@
+/* =========================
+   BASE STYLING
+   ========================= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    overflow-x: hidden;
+    transition: background 0.3s ease;
+}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+.sidebar {
+    width: 220px;
+    background: linear-gradient(to bottom, #084772 0%, #0EA5E9 100%);
+    background-size: 100% 200%;
+    background-position: top;
+    color: #fff;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    transition: transform 0.3s ease, width 0.3s ease, background-position 0.6s ease;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.12);
+    z-index: 1000;
+}
+
+.sidebar:hover {
+    background-position: bottom;
+}
+
+.sidebar.compact {
+    width: 70px !important;
+}
+
+.sidebar.compact h2,
+.sidebar.compact .menu-group h3,
+.sidebar.compact .menu-item span {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Groups */
+.menu-group {
+    margin-bottom: 14px;
+}
+
+.menu-group h3 {
+    margin-left: 16px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   MENU ITEMS
+   ========================= */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #fff;
+    margin: 3px 12px;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.menu-item img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.menu-item:hover {
+    background: rgba(255,255,255,0.22);
+    transform: translateX(4px);
+}
+
+.menu-item.active {
+    background: rgba(255,255,255,0.32);
+    border-left: 4px solid #fff;
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.4);
+}
+
+/* =========================
+   MAIN AREA
+   ========================= */
+.main {
+    margin-left: 220px;
+    margin-right: 40px;
+    padding: 15px 40px 15px 25px;
+    width: calc(100% - 260px);
+    transition: 0.3s ease;
+}
+
+.main.compact-main {
+    margin-left: 80px !important;
+    width: calc(100% - 120px) !important;
+}
+
+/* =========================
+   TOPBAR
+   ========================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #084772, #0EA5E9);
+    padding: 10px 24px;
+    margin: 0 auto 16px auto;
+    width: calc(100% - 80px);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    background-size: 200% 100%;
+    background-position: left;
+    transition: background-position 0.6s ease;
+    height: 20px;
+}
+
+.topbar:hover {
+    background-position: right;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-title {
+    margin-left: 10px;
+    font-size: 20px;
+}
+
+/* BUTTON ICONS */
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255,255,255,0.28);
+    transform: scale(1.15);
+}
+
+.icon-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+/* =========================
+   CONTENT CARD
+   ========================= */
+.content {
+    padding: 20px;
+    background: #fff;
+    border-radius: 18px;
+    min-height: 420px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   BRAND LOGO
+   ========================= */
+.brand-logo {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.brand-logo img {
+    max-width: 220px;
+}
+
+/* =========================
+   TOOLTIP
+   ========================= */
+.tooltip {
+    position: absolute;
+    background: #084772;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s ease;
+    z-index: 9999;
+}
+
+/* =========================
+   DARK MODE
+   ========================= */
+body.dark-mode {
+    background: #1f1f21;
+}
+
+body.dark-mode .content {
+    background: #2b2d30;
+    color: #e0e0e0;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .topbar {
+    background: linear-gradient(to bottom, #04324e, #0a6fa0);
+}
+
+body.dark-mode .tooltip {
+    background: #04324e;
+}
+
+/* =========================
+   RESPONSIVE — ANDROID / MOBILE MODE (conservative)
+   - only forces sidebar compact and hides text on narrow screens
+   - does not change desktop layout
+   ========================= */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 70px !important;
+    }
+
+    /* Hide sidebar textual labels on small screens (icons remain) */
+    .sidebar h2,
+    .sidebar .menu-group h3,
+    .sidebar .menu-item span {
+        display: none !important;
+    }
+
+    .main {
+        margin-left: 70px !important;
+        width: calc(100% - 70px) !important;
+        padding: 12px;
+    }
+
+    .topbar {
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        height: auto !important;
+        padding: 12px !important;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px;
+        box-sizing: border-box;
+        
+    }
+
+    .topbar-title {
+        font-size: 16px !important;
+        margin-left: 4px !important;
+        white-space: nowrap;
+    }
+}
+
+/* No hover glitches on touch devices */
+@media (hover: none) {
+    .sidebar:hover {
+        background-position: top !important;
+        transform: none !important;
+    }
+    .sidebar {
+        transition: none !important;
+    }
+    .topbar {
+        transition: none !important;
+    }
+    .icon-btn:hover {
+        background: none !important;
+        transform: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .top-controls {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .top-controls input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+
+/* ============================================
+   FIX DARK MODE — Teks tetap hitam di card/tabel
+   ============================================ */
+
+body.dark-mode .content,
+body.dark-mode .table-container,
+body.dark-mode .users-table,
+body.dark-mode .users-table td,
+body.dark-mode .users-table th,
+body.dark-mode .form-row label,
+body.dark-mode input,
+body.dark-mode select {
+    color: #000 !important;           /* teks hitam */
+}
+
+/* Placeholder input tetap abu-abu */
+body.dark-mode input::placeholder,
+body.dark-mode select::placeholder {
+    color: #555 !important;
+}
+
+/* Border tetap soft */
+body.dark-mode input,
+body.dark-mode select {
+    border-color: #bfbfbf !important;
+}
+
+/* Row tabel tidak ikut gelap */
+body.dark-mode .users-table tbody tr:hover {
+    background: #f1f1f1 !important;
+}
+
+/* Header tabel tetap warna biru gelap */
+body.dark-mode .users-table thead th {
+    background: #084772 !important;
+    color: white !important;
+}
+
+/* Badge tetap normal */
+body.dark-mode .status-active,
+body.dark-mode .status-nonactive {
+    color: white !important;
+}

@@ -1,0 +1,653 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/klinik/daftar_pasien/daftar_pasien.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Daftar Pasien Klinik</h2>
+
+<div class="top-controls">
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama Pasien...">
+
+    <select id="filterRuangan" class="filter-select">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <select id="filterDokter" class="filter-select">
+        <option value="">Semua Dokter</option>
+    </select>
+</div>
+
+<!-- 📌 TABLE PASIEN -->
+<div class="table-container">
+    <table class="kunjungan-table">
+        <thead>
+            <tr>
+                <th style="width:35px; text-align:center;">P</th>
+                <th id="thNoAntrian" style="cursor:pointer;">No Antrian <span id="sortIcon">↑</span></th>
+                <th>No Kunjungan</th>
+                <th>Ruangan</th>
+                <th>No RM</th>
+                <th>Nama Pasien</th>
+                <th>Dokter</th>
+                <th>Penjamin Pasien</th>
+                <th>Antrian</th>
+                <th style="width:110px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="pasienKlinikTableBody"></tbody>
+    </table>
+</div>
+
+<!-- 📌 PANEL PEMERIKSAAN -->
+<div id="panelPeriksa" class="panel-periksa hidden">
+
+    <div class="panel-header">
+        <span id="panelPasienNama">Nama Pasien</span>
+        <button id="closePanelBtn" class="close-btn">✖</button>
+    </div>
+
+    <div class="panel-info-grid">
+        <div class="info-box">
+            <label>No RM</label>
+            <span id="panelPasienRM">-</span>
+        </div>
+        <div class="info-box">
+            <label>Nomor Kunjungan</label>
+            <span id="panelPasienKunjungan">-</span>
+        </div>
+        <div class="info-box">
+            <label>Tanggal Kunjungan</label>
+            <span id="panelPasienTanggal">-</span>
+        </div>
+        <div class="info-box">
+            <label>Ruangan</label>
+            <span id="panelPasienRuangan">-</span>
+        </div>
+        <div class="info-box">
+            <label>Dokter</label>
+            <span id="panelPasienDokter">-</span>
+        </div>
+        <div class="info-box">
+            <label>Cara Bayar</label>
+            <span id="panelPasienCaraBayar">-</span>
+        </div>
+        <div class="info-box">
+            <label>Penjamin</label>
+            <span id="panelPasienPenjamin">-</span>
+        </div>
+    </div>
+
+    <div class="tab-container">
+        <button class="tab-btn active" data-tab="tabCatatan">Catatan Terintegrasi</button>
+        <button class="tab-btn" data-tab="tabTindakan">Daftar Tindakan</button>
+    </div>
+
+    <!-- TAB CATATAN -->
+    <div id="tabCatatan" class="tab-content active">
+        <div class="form-block">
+            <div class="form-block-header">
+                <h3 class="form-title-inline">Ringkasan Catatan Kunjungan Ini
+                    <!-- 🔍 Lihat semua SOAP -->
+                     <img
+                     id="iconViewSOAP"
+                     src="{{ url_for('static', filename='icons/view.png') }}"
+                     class="icon-view-soap hidden"
+                     title="Lihat Semua SOAP">
+                     <!-- ➕ Tambah SOAP -->
+                    <button id="btnAddSOAP" class="btn-add-soap-icon" title="Tambah SOAP" type="button">
+                        <img src="{{ url_for('static', filename='icons/tambah.png') }}">
+                    </button>
+                    <!-- 🕘 Riwayat Kunjungan -->
+                    <button id="btnRiwayat" class="btn-add-soap" title="Riwayat Kunjungan Pasien" type="button" style="display:inline-flex;align-items:center;gap:4px;">
+                        <span aria-hidden="true">🕘</span>
+                    </button>
+                </h3>
+            </div>
+            <p class="placeholder-note">Belum ada catatan yang tersimpan untuk kunjungan ini.</p>
+            <div id="soapListContainer"></div> 
+        </div> 
+    </div>
+
+<!-- TAB TINDAKAN -->
+<div id="tabTindakan" class="tab-content">
+
+    <div class="form-section">
+        <div class="form-section-title">Input Tarif Tindakan Poli</div>
+
+        <table id="tableTindakan" class="tindakan-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tgl Tindakan</th>
+                    <th>Nama Tindakan</th>
+                    <th>Dokter</th>
+                    <th>Qty</th>
+                    <th>Tarif</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyTindakan">
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <input type="datetime-local" id="tgl_1" class="input-tgl">
+                    </td>
+                   <td style="position:relative;">
+    <input type="text" id="tindakan_1" class="input-tindakan" placeholder="Nama tindakan...">
+    <div class="autocomplete-dropdown" style="display:none;"></div>
+</td>
+
+                    <td>
+                        <input type="text" id="dokter_1" class="input-dokter" placeholder="Pilih dokter...">
+                    </td>
+                    <td>
+                        <input type="number" id="qty_1" class="input-qty" min="1" value="1">
+                    </td>
+                    <td class="text-right">-</td>
+                    <td class="text-right">-</td>
+                    <td>
+                        <button class="btn-del-row">🗑</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin:12px;font-weight:bold;" class="total-biaya-container">
+            Total Biaya: Rp <span id="totalBiayaTindakan">0</span>
+        </div>
+    </div>
+
+    <!-- Input BMHP — Coming Soon -->
+    <div class="form-section" style="opacity:0.5;">
+        <div class="form-section-title">Input BMHP (Coming Soon)</div>
+        <p>Form ini akan diaktifkan setelah tarif tindakan selesai ⚙</p>
+    </div>
+
+</div>
+
+
+
+</div>
+
+<!-- ================= POPUP SOAP ================= -->
+<div id="popupSOAP" class="popup-soap hidden">
+
+    <!-- 🔥 LOADING OVERLAY (WAJIB PALING ATAS) -->
+    <div id="soap-loading" class="soap-loading-overlay" style="display:none;">
+        <div class="soap-loading-box">
+            <div class="soap-spinner"></div>
+            <span>Menyimpan SOAP...</span>
+        </div>
+    </div>
+
+    <div class="popup-content">
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Tambah Catatan SOAP</h3>
+            <button id="btnCloseSOAP" class="popup-close">✖</button>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div id="popupSOAPBody">
+
+            <label for="inputTanggalSOAP">Tanggal SOAP</label>
+            <input type="datetime-local" id="inputTanggalSOAP" class="input-tgl">
+
+            <!-- ================= ANAMNESA ================= -->
+            <div class="form-section">
+                <div class="form-section-title">Anamnesa & Alergi</div>
+
+                <textarea
+                    id="inputAnamnesa"
+                    rows="2"
+                    placeholder="Keluhan utama pasien..."
+                ></textarea>
+
+                <div class="alergi-grid">
+
+                    <div class="alergi-item">
+                        <div class="radio-row">
+                            <h3>Alergi Obat</h3>
+                            <label><input type="radio" name="alergiObat" value="ya"> Ya</label>
+                            <label><input type="radio" name="alergiObat" value="tidak" checked> Tidak</label>
+                        </div>
+                        <textarea id="inputAlergiObat" class="hidden" rows="2" placeholder="Sebutkan alergi obat..."></textarea>
+                    </div>
+
+                    <div class="alergi-item">
+                        <div class="radio-row">
+                            <h3>Alergi Makanan</h3>
+                            <label><input type="radio" name="alergiMakanan" value="ya"> Ya</label>
+                            <label><input type="radio" name="alergiMakanan" value="tidak" checked> Tidak</label>
+                        </div>
+                        <textarea id="inputAlergiMakanan" class="hidden" rows="2" placeholder="Sebutkan alergi makanan..."></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= PEMERIKSAAN FISIK ================= -->
+            <div class="form-section">
+                <div class="form-section-title">Pemeriksaan Fisik</div>
+
+                <div class="fisik-row">
+
+                    <!-- KOLOM KIRI -->
+                    <div class="fisik-col">
+                        <div class="field td-field">
+                            <label>TD (mmHg)</label>
+                            <div class="td-wrapper">
+                                <input type="text" id="inputTD_Sistolik">
+                                <span>/</span>
+                                <input type="text" id="inputTD_Diastolik">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>RR</label>
+                            <input type="text" id="inputRR">
+                        </div>
+
+                        <div class="field">
+                            <label>BB (kg)</label>
+                            <input type="text" id="inputBB">
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN -->
+                    <div class="fisik-col">
+                        <div class="field">
+                            <label>Nadi (x/menit)</label>
+                            <input type="text" id="inputNadi">
+                        </div>
+
+                        <div class="field">
+                            <label>Suhu</label>
+                            <input type="text" id="inputSuhu">
+                        </div>
+
+                        <div class="field">
+                            <label>TB (cm)</label>
+                            <input type="text" id="inputTB">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- JANGAN DISENTUH -->
+                <div class="field-catatan-fisik">
+                    <label>Keterangan Fisik</label>
+                    <textarea id="inputCatatanFisik"></textarea>
+                </div>
+            </div>
+
+            <!-- ================= DIAGNOSA ================= -->
+            <div class="form-section diagnosa-section">
+                <div class="form-section-title">Diagnosa</div>
+
+                <!-- ICD-10 -->
+                <div class="diagnosa-row-inline">
+                    <label>ICD-10 (Penyakit)</label>
+                    <div class="diagnosa-input-wrapper">
+                        <input
+                            type="text"
+                            id="diagnosaXInput"
+                            placeholder="Cari kode / nama ICD-10..."
+                            autocomplete="off"
+                        >
+                        <div id="diagnosaXDropdown" class="diag-dropdown"></div>
+                    </div>
+                </div>
+
+                <table class="diagnosa-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode</th>
+                            <th>Nama Diagnosa</th>
+                            <th>Kelompok</th>
+                            <th>Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnosa10TableBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">Belum ada diagnosa ICD-10</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- ICD-9 -->
+                <div class="diagnosa-row-inline" style="margin-top:16px;">
+                    <label>ICD-9 (Tindakan)</label>
+                    <div class="diagnosa-input-wrapper">
+                        <input
+                            type="text"
+                            id="diagnosaIXInput"
+                            placeholder="Cari kode / nama ICD-9..."
+                            autocomplete="off"
+                        >
+                        <div id="diagnosaIXDropdown" class="diag-dropdown"></div>
+                    </div>
+                </div>
+
+                <table class="diagnosa-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode</th>
+                            <th>Nama Diagnosa</th>
+                            <th>Kelompok</th>
+                            <th>Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnosa9TableBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">Belum ada diagnosa ICD-9</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ================= TINDAKAN ================= -->
+            <div class="form-section tindakan-wrapper">
+
+                <!-- ================= E-RESEP ================= -->
+<div class="sub-section">
+    <label class="sub-title">E-Resep</label>
+
+    <!-- JENIS OBAT -->
+    <div class="jenis-radio" style="margin-bottom:10px;">
+        <label>
+            <input type="radio" name="jenis_obat" value="non" checked>
+            Non Racikan
+        </label>
+        <label style="margin-left:14px;">
+            <input type="radio" name="jenis_obat" value="racikan">
+            Racikan
+        </label>
+    </div>
+
+    <!-- ================= FORM NON RACIKAN ================= -->
+    <div id="form-non-racikan">
+
+        <div class="tindakan-row-inline">
+            <label>Nama Obat</label>
+
+            <div class="diagnosa-input-wrapper">
+                <input
+                    type="text"
+                    id="inputNamaObat"
+                    placeholder="Cari nama obat..."
+                >
+                <div id="dropdownObat" class="autocomplete-dropdown"></div>
+            </div>
+
+            <input
+                type="number"
+                id="inputJumlahObat"
+                placeholder="Qty"
+            >
+
+            <input
+                type="text"
+                id="inputDosis"
+                placeholder="Signa"
+                style="text-transform: uppercase;"
+            >
+        </div>
+
+    </div>
+
+    <!-- ================= FORM RACIKAN ================= -->
+    <div id="form-racikan" class="hidden">
+
+        <!-- HEADER RACIKAN -->
+        <div class="tindakan-row-inline">
+            <label>Nama Racikan</label>
+
+            <input
+                type="text"
+                id="inputNamaRacikan"
+                placeholder="Contoh: Puyer Demam"
+                style="flex:2; text-transform: uppercase;"
+            >
+
+            <input
+                type="number"
+                id="inputJumlahRacikan"
+                placeholder="Jumlah"
+                min="1"
+                style="flex:1;"
+            >
+
+            <input
+                type="text"
+                id="inputSignaRacikan"
+                placeholder="Signa"
+                style="flex:2; text-transform: uppercase;"
+            >
+        </div>
+
+        <hr style="margin:10px 0;">
+
+        <!-- HEADER KOMPOSISI -->
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <strong>Komposisi Racikan</strong>
+
+            <button
+                type="button"
+                class="btn-add"
+                id="btnTambahKomposisi"
+            >
+                + Tambah Obat Racikan
+            </button>
+        </div>
+
+        <!-- LIST KOMPOSISI RACIKAN -->
+        <div id="racikanKomposisiList">
+            <!-- BARIS RACIKAN DIBUAT VIA JS -->
+        </div>
+
+        <div style="margin-top:10px;">
+    <button
+        type="button"
+        class="btn-add"
+        id="btnSimpanRacikan"
+    >
+        ✔ Tambahkan Racikan ke Resep
+    </button>
+</div>
+
+
+    </div>
+
+    <!-- ================= TABLE RESEP ================= -->
+    <table class="tindakan-table" style="margin-top:10px;">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Obat</th>
+                <th>Qty</th>
+                <th>Signa</th>
+                <th>Hapus</th>
+            </tr>
+        </thead>
+        <tbody id="tableResepBody">
+            <tr>
+                <td colspan="5" style="text-align:center;">
+                    Belum ada resep
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+                <!-- Laboratorium -->
+                <div class="sub-section">
+                    <label class="sub-title">Laboratorium</label>
+
+                    <div class="tindakan-row-inline">
+                        <label>Pemeriksaan</label>
+                        <div class="diagnosa-input-wrapper">
+                            <input
+                                type="text"
+                                id="inputLab"
+                                placeholder="Cari pemeriksaan lab..."
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                id="btnOpenLabList"
+                                class="lab-list-btn"
+                                title="Lihat daftar pemeriksaan lab"
+                            >
+                                📋
+                            </button>
+                            <div id="dropdownLab" class="autocomplete-dropdown"></div>
+                        </div>
+
+                    </div>
+
+                    <table id="tableLab" class="tindakan-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kelompok</th>
+                                <th>Nama Pemeriksaan</th>
+                                <th>Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableLabBody">
+                            <tr>
+                                <td colspan="4" style="text-align:center;">
+                                    Belum ada order lab
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <!-- Radiologi -->
+                <div class="sub-section">
+                    <label class="sub-title">Radiologi</label>
+
+                    <div class="tindakan-row-inline">
+                        <label>Pemeriksaan</label>
+                        <div class="tindakan-input-wrapper">
+                            <input type="text" id="inputRad" placeholder="Cari pemeriksaan radiologi..." autocomplete="off">
+                            <div id="dropdownRad" class="autocomplete-dropdown"></div>
+                        </div>
+                    </div>
+
+                    <table class="tindakan-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Pemeriksaan</th>
+                                <th>Hapus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableRadBody">
+                            <tr>
+                                <td colspan="3" style="text-align:center;">Belum ada order radiologi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div><!-- /popupSOAPBody -->
+
+        <!-- FOOTER -->
+        <div class="popup-footer">
+            <button id="btnSaveSOAP" class="btn-simpan">Simpan SOAP</button>
+            <button id="btnUpdateSOAP" class="btn-simpan hidden">Update SOAP</button>
+        </div>
+
+    </div><!-- /popup-content -->
+
+</div><!-- /popupSOAP -->
+<!-- POPUP LAB LIST (FULL SOAP SIZE) -->
+<div id="modalLabList" class="popup-soap hidden">
+  <div class="popup-content popup-content-wide">
+
+    <!-- HEADER -->
+    <div class="popup-header">
+      <h3>Daftar Pemeriksaan Lab</h3>
+      <button id="btnCloseLabList" class="popup-close">✖</button>
+    </div>
+
+    <!-- BODY : GRID 3 KOLOM -->
+    <div
+      id="labListContainer"
+      class="popup-body lab-grid"
+    >
+      <!-- diisi oleh JS -->
+    </div>
+ </div>
+
+  </div>
+</div>
+
+<!-- ================= VIEW SOAP POPUP ================= -->
+<div id="viewSOAPPopup" class="popup-overlay hidden">
+    <div class="popup-content view-soap-content">
+
+        <div class="popup-header">
+            <h2>Riwayat SOAP - Kunjungan Ini</h2>
+            <button id="btnCloseViewSOAP" class="close-btn">✖</button>
+        </div>
+
+        <div id="viewSOAPBody" class="soap-view-body">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= POPUP RIWAYAT KUNJUNGAN PASIEN ================= -->
+<div id="popupRiwayat" class="popup-soap hidden">
+    <div class="popup-content" style="max-width:800px;">
+
+        <div class="popup-header">
+            <h3>Riwayat Kunjungan Pasien</h3>
+            <button class="popup-close" onclick="closeRiwayatPopup()">✕</button>
+        </div>
+
+        <div id="riwayatContainer">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    const ICON_PENCIL = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_HAPUS  = "{{ url_for('static', filename='icons/hapus.png') }}";
+    const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+    const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/klinik/daftar_pasien/daftar_pasien.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}

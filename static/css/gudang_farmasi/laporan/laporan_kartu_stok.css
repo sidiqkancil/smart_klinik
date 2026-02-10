@@ -1,0 +1,295 @@
+/* =====================================================
+   LAPORAN KARTU STOK OBAT
+   UI khusus kartu stok (bukan rekap)
+===================================================== */
+
+/* =========================
+   PAGE TITLE
+========================= */
+.page-title {
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* =========================
+   FILTER AREA
+========================= */
+.top-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: #333;
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="date"],
+.filter-group select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    min-width: 180px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: #1f77ff;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.date-range span {
+    font-size: 12px;
+    color: #555;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-primary {
+    background: #1f77ff;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #0f63dd;
+}
+
+
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+.list-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.list-table thead th {
+    background: #084772;
+    color: #fff;
+    padding: 10px 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.list-table thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.list-table thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.list-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+}
+
+.list-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ALIGNMENT */
+.list-table td:nth-child(1) {
+    text-align: center;
+}
+
+.list-table td:nth-child(6),
+.list-table td:nth-child(7),
+.list-table td:nth-child(8) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+.table-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #9e9e9e;
+}
+
+
+
+.suggestion-item .stok {
+    float: right;
+    font-size: 12px;
+    color: #666;
+}
+
+.suggestion-item.empty {
+    color: #999;
+    cursor: default;
+}
+
+
+.suggestion-item .stok {
+    float: right;
+    font-size: 12px;
+    color: #666;
+}
+
+.suggestion-item.empty {
+    color: #999;
+    cursor: default;
+}
+
+/* =========================
+   AUTOCOMPLETE OBAT
+========================= */
+.filter-group {
+    position: relative;
+}
+
+.suggestion-box {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 9999;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    display: none;
+}
+
+.suggestion-item {
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background: #f5f7fa;
+}
+
+.suggestion-item .stok {
+    float: right;
+    font-size: 12px;
+    color: #666;
+}
+
+.suggestion-item.empty {
+    color: #999;
+    cursor: default;
+    background: #fafafa;
+}
+
+/* khusus field lookup obat */
+#lookupObat {
+    min-width: 300px;
+}
+.suggestion-item .stok {
+    float: right;
+    font-size: 12px;
+    color: #666;
+}
+
+.suggestion-item {
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.suggestion-item.active {
+    background: #e6f0ff;
+}
+
+/* Kolom Keterangan */
+.col-keterangan {
+    text-align: left !important;
+    white-space: normal;      /* boleh turun baris */
+    word-break: break-word;   /* potong kata panjang */
+    line-height: 1.4;
+}
+
+.text-center {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.row-total {
+    background: #f3f6f9;
+    font-weight: bold;
+}

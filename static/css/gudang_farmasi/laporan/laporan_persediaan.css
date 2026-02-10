@@ -1,0 +1,250 @@
+/* =====================================================
+   LAPORAN PERSEDIAAN GUDANG FARMASI
+   SERAGAM DENGAN PENERIMAAN & MUTASI
+===================================================== */
+
+/* =========================
+   HEADER & FILTER
+========================= */
+.page-title {
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.top-controls input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+}
+
+.btn-primary {
+    background: #1f77ff;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-primary:hover {
+    background: #0f63dd;
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   HORIZONTAL SCROLL
+========================= */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+.list-table {
+    width: 100%;
+    min-width: 1600px; /* penting: supaya scroll muncul */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* HEADER */
+.list-table thead th {
+    background: #084772;
+    color: #fff;
+    padding: 10px 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Rounded header */
+.list-table thead th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.list-table thead th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* BODY */
+.list-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8e8e8;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.list-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ALIGNMENT */
+.list-table td:nth-child(1) {
+    text-align: center;
+}
+
+.list-table td:nth-child(6),
+.list-table td:nth-child(7),
+.list-table td:nth-child(8),
+.list-table td:nth-child(9),
+.list-table td:nth-child(10),
+.list-table td:nth-child(11),
+.list-table td:nth-child(12) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   SCROLLBAR (OPTIONAL)
+========================= */
+.table-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #9e9e9e;
+}
+
+/* =========================
+   DATE FILTER FIX
+========================= */
+.top-controls input[type="date"] {
+    padding: 8px 12px;
+    height: 20px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Samakan semua input */
+.top-controls input {
+    height: 20px;
+}
+
+/* Label s/d */
+.range-separator {
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+    margin: 0 4px;
+}
+
+/* Button sejajar input */
+.top-controls .btn-primary {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#btnPdf,
+#btnExcel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* PDF */
+#btnPdf {
+    background-color: #da1212; /* bootstrap secondary */
+    border: none;
+}
+
+#btnPdf:hover {
+    background-color: #da1212;
+}
+
+/* Excel */
+#btnExcel {
+    background-color: #198754; /* bootstrap success */
+    border: none;
+}
+
+#btnExcel:hover {
+    background-color: #157347;
+}
+
+
+/* =========================
+   SELECT RUANGAN
+========================= */
+.top-controls select {
+    padding: 8px 12px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    background: #fff;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+/* Hover & focus */
+.top-controls select:hover {
+    border-color: #b5b5b5;
+}
+
+.top-controls select:focus {
+    outline: none;
+    border-color: #1f77ff;
+    box-shadow: 0 0 0 2px rgba(31,119,255,0.15);
+}

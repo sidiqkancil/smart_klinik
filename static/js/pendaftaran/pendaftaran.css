@@ -1,0 +1,56 @@
+/* TITLE */
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #084772;
+}
+
+/* CARD UTAMA */
+.info-card {
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+
+.info-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* GRID MENU */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+/* MENU CARD */
+.menu-item-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: default;     /* placeholder, bukan tombol */
+    transition: .25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.menu-item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.menu-item-card img {
+    width: 48px;
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+.menu-item-card span {
+    font-size: 15px;
+    font-weight: 600;
+}

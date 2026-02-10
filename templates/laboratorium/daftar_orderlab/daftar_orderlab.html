@@ -1,0 +1,465 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/laboratorium/daftar_orderlab.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Permintaan Laboratorium</h2>
+
+<!-- ================= FILTER ================= -->
+<div class="top-controls">
+    <div class="filter-group">
+        <label>Tanggal Permintaan:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari No RM / Nama Pasien...">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="ANTRIAN">ANTRIAN</option>
+        <option value="PROSES">PROSES</option>
+        <option value="SELESAI">SELESAI</option>
+        <option value="BATAL">BATAL</option>
+    </select>
+</div>
+
+<!-- ================= TABLE LIST ================= -->
+<div class="table-container">
+    <div class="table-scroll">
+        <table class="eresep-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tgl Permintaan</th>
+                    <th>Ruangan Order</th>
+                    <th>No Kunjungan</th>
+                    <th>No Permintaan Lab</th>
+                    <th>No RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Dokter</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyLab">
+                <tr>
+                    <td colspan="10" style="text-align:center;">
+                        Memuat data...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= PERMISSION & ICON ================= -->
+<script>
+    const ICON_DETAIL = "{{ url_for('static', filename='icons/view.png') }}";
+    const ICON_EDIT   = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add   | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit  | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete| default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/laboratorium/daftar_orderlab/daftar_orderlab.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ===================================================== -->
+<!-- ================= POPUP PROSES LAB ================= -->
+<!-- ===================================================== -->
+<div id="popupLab" class="popup-overlay hidden">
+    <div class="popup-content popup-penjualan">
+        <!-- ================= HEADER PRAKTEK (PRINT ONLY) ================= -->
+<div class="print-klinik-header">
+    <div class="klinik-header-left">
+        <img
+            src="{{ url_for('static', filename='images/logo-klinik.png') }}"
+            alt="Logo Klinik"
+            class="klinik-logo">
+    </div>
+
+    <div class="klinik-header-right">
+        <div class="klinik-title">PRAKTEK DOKTER MANDIRI</div>
+        <div class="klinik-dokter">dr. Priliese Indra Devi</div>
+        <div class="klinik-sip">
+            No. SIP : 33016/53212/DU/02/499.1/00334/I/2023
+        </div>
+        <div class="klinik-alamat">
+            Jl. Sudirman RT 03 RW 08, Adipala, Cilacap
+        </div>
+    </div>
+</div>
+
+
+        <!-- ================= PRINT HEADER (ONLY PRINT) ================= -->
+<div class="lab-print-header">
+    <div class="print-title">
+        <div class="print-subtitle">HASIL PEMERIKSAAN LABORATORIUM</div>
+    </div>
+
+    <div class="lab-print-header">
+
+    <div class="print-info">
+
+    <!-- ================= GROUP 1 : IDENTITAS PASIEN ================= -->
+    <div class="print-col">
+        <div class="print-row">
+            <span class="label">No RM</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_no_rm"></span>
+        </div>
+
+        <div class="print-row">
+            <span class="label">Nama Pasien</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_nama"></span>
+        </div>
+        
+        <div class="print-row">
+            <span class="label">Jenis Kelamin</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_jenis_kelamin"></span>
+        </div>
+
+        <div class="print-row">
+            <span class="label">Tgl Lahir</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_tgl_lahir"></span>
+        </div>
+
+        
+    </div>
+
+    <!-- ================= GROUP 2 : KUNJUNGAN ================= -->
+    <div class="print-col">
+        <div class="print-row">
+            <span class="label">Umur</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_umur"></span>
+        </div>
+        
+        <div class="print-row">
+            <span class="label">Tgl Kunjungan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_tgl_kunjungan"></span>
+        </div>
+        <div class="print-row">
+            <span class="label">No Kunjungan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_no_kunjungan"></span>
+        </div>
+
+        <div class="print-row">
+            <span class="label">Ruangan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_ruangan"></span>
+        </div>
+
+        
+    </div>
+
+    <!-- ================= GROUP 3 : LABORATORIUM ================= -->
+    <div class="print-col">
+        <div class="print-row">
+            <span class="label">Dokter Pengirim</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_dokter"></span>
+        </div>
+        <div class="print-row">
+            <span class="label">No Permintaan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_no_permintaan"></span>
+        </div>
+
+        <div class="print-row">
+            <span class="label">Tgl Permintaan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_tgl_permintaan"></span>
+        </div>
+
+        <div class="print-row">
+            <span class="label">Tgl Pemeriksaan</span>
+            <span class="colon">:</span>
+            <span class="value" id="p_tgl_pemeriksaan"></span>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Proses Pemeriksaan Laboratorium</h3>
+            <button class="close-btn" type="button" onclick="closePopupLab()">×</button>
+        </div>
+
+        <!-- ================= INFO PASIEN ================= -->
+        <div class="info-grid">
+
+    <div class="info-col">
+        <div><b>No RM</b> : <span id="lab_no_rm">-</span></div>
+        <div><b>Nama</b> : <span id="lab_nama">-</span></div>
+        <div><b>Jenis Kelamin</b> : <span id="lab_jenis_kelamin">-</span></div>
+        <div><b>Tgl Lahir</b> : <span id="lab_tgl_lahir">-</span></div>
+    </div>
+
+    <div class="info-col">
+        <div><b>Umur</b> : <span id="lab_umur">-</span></div>
+        <div><b>Tgl Kunjungan</b> : <span id="lab_tgl_kunjungan">-</span></div>
+        <div><b>No. Kunjungan</b> : <span id="lab_nokunjungan">-</span></div>
+    </div>
+
+    <div class="info-col">
+        <div><b>Dokter Pengirim</b> : <span id="lab_dokter">-</span></div>
+        <div><b>No. Permintaan</b> : <span id="lab_nomor">-</span></div>
+        <div><b>Ruangan</b> : <span id="lab_ruangan">-</span></div>
+    </div>
+
+</div>
+
+
+
+        <input type="hidden" id="lab_ruangan_tujuan_id">
+
+        <!-- ================= BODY ================= -->
+                    <div class="popup-body">
+                    
+                        <div class="penjualan-header">
+                        
+                <div class="header-left">
+                    <div class="form-row form-row-inline">
+                        <label>Tanggal Permintaan</label>
+                        <input type="text" id="tglPermintaan" readonly>
+                    </div>
+                
+                    <div class="form-row hide-on-detail">
+                        <label>No. Pemeriksaan</label>
+                        <input type="text" value="- Otomatis -" readonly>
+                    </div>
+                
+                    <div class="form-row form-row-inline">
+                        <label>Keterangan</label>
+                        <textarea rows="2"></textarea>
+                    </div>
+                </div>
+            
+                <div class="header-right">
+                    <div class="form-row form-row-inline">
+                        <label>Tanggal Pemeriksaan</label>
+                        <input type="text" id="tglPemeriksaan" readonly>
+                    </div>
+                </div>
+            
+            </div>
+            <!-- ================= TABEL PEMERIKSAAN ================= -->
+            <div class="table-wrapper">
+                <table class="table-obat">
+                    <thead>
+                        <tr>
+                            <th>Pemeriksaan</th>
+                            <th>Nilai</th>
+                            <th>Satuan</th>
+                            <th>Nilai Rujukan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPemeriksaan">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                Memuat...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>  
+        </div>
+        <!-- ===== TTD DOKTER (PRINT ONLY) ===== -->
+<div class="print-ttd">
+    <div class="ttd-box">
+        <div class="ttd-kota">
+            Cilacap, <span id="p_ttd_tanggal"></span>
+        </div>
+
+        <div class="ttd-jabatan">
+            Dokter Penanggung Jawab,
+        </div>
+
+        <div class="ttd-space"></div>
+
+        <div class="ttd-nama" id="p_ttd_dokter"></div>
+    </div>
+</div>
+
+
+
+
+        
+
+        <!-- ================= FOOTER ================= -->
+        <div class="popup-footer">
+            <button
+              class="btn-primary"
+              type="button"
+              onclick="simpanHasilLab()">
+              Simpan Hasil
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+              onclick="printHasilLab()">
+              Print
+            </button>
+            <button class="btn-secondary" type="button" onclick="closePopupLab()">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ================= MODAL VERIFIKASI LAB =============== -->
+<!-- ===================================================== -->
+<div id="modalVerifikasiLab" class="modal-overlay hidden">
+    <div class="modal-box modal-lg">
+
+        <!-- Header -->
+        <div class="modal-header">
+            <span>Verifikasi Pemeriksaan Laboratorium</span>
+            <button class="modal-close" onclick="closeVerifikasiLab()">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- INFO PASIEN -->
+            <div class="info-grid">
+                <div><b>No RM</b> : <span id="v_no_rm"></span></div>
+                <div><b>Nama</b> : <span id="v_nama_pasien"></span></div>
+                <div><b>Dokter Pengirim</b> : <span id="v_dokter"></span></div>
+
+                <div><b>No Kunjungan</b> : <span id="v_no_kunjungan"></span></div>
+                <div>
+                    <b>No Order Lab</b> :
+                    <span id="v_no_order_lab"></span>
+                    <span id="order_sep" class="order-separator"> / </span>
+                    <span id="v_tgl_permintaan"></span>
+                </div>
+
+
+                <div><b>Ruangan</b> : <span id="v_ruangan"></span></div>
+            </div>
+            <!-- ================= GRID PEMERIKSAAN TERPILIH ================= -->
+            <!-- ================= PENANGGUNG JAWAB ================= -->
+            <div class="penanggung-jawab-row">
+            
+                <div class="pj-item">
+                    <label for="dokter_lab">Dokter Laboratorium</label>
+                    <select id="dokter_lab">
+                        <option value="">-- Pilih Dokter --</option>
+                    </select>
+                </div>
+            
+                <div class="pj-item">
+                    <label for="analis_lab">Analis Laboratorium</label>
+                    <select id="analis_lab">
+                        <option value="">-- Pilih Analis --</option>
+                    </select>
+                </div>
+
+                <div class="pj-item">
+                    <label>Tgl Verifikasi</label>
+                    <input type="datetime-local" id="tgl_verifikasi">
+                </div>
+            
+            </div>
+
+
+            <!-- ================= GRID + TOTAL (SEJAJAR) ================= -->
+<div class="grid-total-wrapper">
+
+    <!-- GRID -->
+    <div class="grid-area">
+        <div class="table-container" id="selectedLabContainer">
+            <div class="table-scroll">
+                <table class="eresep-table" id="selectedLabTable">
+
+                    <!-- KUNCI LEBAR KOLOM -->
+                    <colgroup>
+                        <col style="width:50px;">     <!-- No -->
+                        <col style="width:160px;">    <!-- Kelompok -->
+                        <col style="width:420px;">    <!-- Nama Pemeriksaan -->
+                        <col style="width:120px;">    <!-- Harga -->
+                        <col style="width:80px;">     <!-- Hapus -->
+                    </colgroup>
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kelompok</th>
+                            <th>Nama Pemeriksaan</th>
+                            <th>Harga</th>
+                            <th style="text-align:center;">Hapus</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="selectedLabBody">
+                        <!-- DIISI VIA JS -->
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOTAL (DI LUAR GRID) -->
+    <div class="total-area-outside">
+        <div class="total-label">Total Biaya</div>
+        <div class="total-value" id="totalBiaya">Rp 0</div>
+    </div>
+
+</div>
+
+
+            
+
+            <!-- LIST PEMERIKSAAN (GRID CHECKBOX) -->
+            <div id="labGroupContainer">
+                <!-- DIISI VIA JS (DATA REAL) -->
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeVerifikasiLab()">Batal</button>
+            <button
+                id="btnSimpanVerifikasi"
+                class="btn btn-primary"
+                onclick="simpanVerifikasiLab()">
+                Simpan
+            </button>
+            
+            <span
+                id="loadingVerifikasi"
+                style="display:none;margin-left:8px;font-size:13px;">
+                ⏳ Menyimpan...
+            </span>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

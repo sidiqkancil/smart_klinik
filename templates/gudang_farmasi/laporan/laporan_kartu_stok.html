@@ -1,0 +1,94 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/gudang_farmasi/laporan/laporan_kartu_stok.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/gudang_farmasi/laporan/laporan_kartu_stok.js') }}"></script>
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Laporan Kartu Stok Obat</h2>
+
+<!-- ================= FILTER ================= -->
+
+<div class="top-controls">
+
+<!-- Lookup Obat -->
+<div class="filter-group">
+    <label>Obat</label>
+    <input type="text"
+           id="lookupObat"
+           placeholder="Ketik nama obat..."
+           autocomplete="off">
+    <input type="hidden" id="obatId">
+    <div id="obatSuggestion" class="suggestion-box"></div>
+</div>
+
+<!-- Ruangan -->
+<div class="filter-group">
+    <label>Ruangan</label>
+    <select id="ruanganId">
+        <option value="">Pilih Ruangan</option>
+    </select>
+</div>
+
+<!-- Periode -->
+<div class="filter-group">
+    <label>Tanggal</label>
+    <div class="date-range">
+        <input type="date" id="filterStartDate">
+        <span>s/d</span>
+        <input type="date" id="filterEndDate">
+    </div>
+</div>
+
+<!-- Button -->
+<div class="filter-group">
+    <label>&nbsp;</label>
+    <button class="btn-primary" id="btnTampilkan">🔍 Tampilkan</button>
+</div>
+
+
+</div>
+
+<!-- ================= TABLE ================= -->
+<div class="table-container">
+    <div class="table-wrapper">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th style="width:50px">No</th>
+                    <th style="width:200px">Ruangan</th>
+                    <th style="width:200px">Kode Obat</th>
+                    <th style="min-width:300px">Nama Obat</th>
+                    <th style="width:200px">Tanggal</th>
+                    <th style="width:200px">Batch</th>
+                    <th style="width:200px">ED</th>
+                    <th style="min-width:350px">Keterangan</th>
+                    <th style="width:200px; text-align:right">Masuk</th>
+                    <th style="width:200px; text-align:right">Keluar</th>
+                    <th style="width:200px; text-align:right">Stok</th>
+                </tr>
+            </thead>
+
+            <tbody id="listKartuStok">
+                <!-- EMPTY STATE ROW -->
+                <tr id="emptyRow">
+                    <td colspan="11" class="empty-state">
+                        Silakan pilih obat dan ruangan untuk melihat kartu stok.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

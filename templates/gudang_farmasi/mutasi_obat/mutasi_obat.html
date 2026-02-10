@@ -1,0 +1,157 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/gudang_farmasi/mutasi_obat/mutasi_obat.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Mutasi Obat</h2>
+
+<!-- ================= LIST HEADER ================= -->
+<div class="top-controls">
+    <input type="date" id="filterStart">
+    <input type="date" id="filterEnd">
+    <input type="text" id="filterSearch"
+           placeholder="Cari No Mutasi / Ruangan / User">
+
+    <button type="button" id="btnOpenModal" class="btn-primary">
+        + Tambah Mutasi
+    </button>
+</div>
+
+<!-- ================= LIST TABLE (PLACEHOLDER) ================= -->
+<div class="table-container">
+    <table class="list-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tanggal Mutasi</th>
+                <th>Ruangan Asal</th>
+                <th>Ruangan Tujuan</th>
+                <th>User</th>
+                <th style="text-align:center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="listMutasi">
+            <tr>
+                <td colspan="6" style="text-align:center;">
+                    Data mutasi akan ditampilkan di sini
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- =====================================================
+     MODAL : TAMBAH MUTASI OBAT
+====================================================== -->
+<div id="modalMutasi" class="modal-overlay">
+    <div class="modal-box">
+
+        <!-- ===== MODAL HEADER ===== -->
+        <div class="modal-header">
+            <h3>Tambah Mutasi Obat</h3>
+            <button type="button" class="modal-close" id="btnCloseModal">✕</button>
+        </div>
+
+        <!-- ===== MODAL BODY ===== -->
+        <div class="modal-body">
+
+            <!-- ================= FORM HEADER ================= -->
+            <form id="formMutasi" class="section-box" novalidate>
+                <h3>Data Mutasi</h3>
+
+                <div class="penerimaan-grid">
+
+                    <!-- NO MUTASI -->
+                    <div class="form-row">
+                        <label>No Mutasi</label>
+                        <input type="text" id="nomor_mutasi"
+                               readonly placeholder="Otomatis">
+                    </div>
+
+                    <!-- TANGGAL MUTASI -->
+                    <div class="form-row">
+                        <label>Tanggal Mutasi *</label>
+                        <input type="datetime-local"
+                               id="tanggal_mutasi" required>
+                    </div>
+
+                    <!-- RUANGAN TUJUAN -->
+                    <div class="form-row">
+                        <label>Ruangan Tujuan *</label>
+                        <select id="ruangan_id" required>
+                            <!-- diisi via JS -->
+                        </select>
+                    </div>
+
+                    <!-- KETERANGAN -->
+                    <div class="form-row row-2">
+                        <label>Keterangan</label>
+                        <textarea id="keterangan"
+                                  class="input-keterangan"></textarea>
+                    </div>
+                </div>
+            </form>
+
+            <!-- ================= DETAIL TABLE ================= -->
+            <div class="section-box">
+                <h3>Detail Mutasi</h3>
+
+                <form id="formDetailMutasi">
+                    <div class="table-wrapper">
+
+                        <table class="table-detail" id="tableMutasi">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Kode Obat</th>
+                                    <th>Nama Obat & Alkes</th>
+                                    <th>Qty Tersedia</th>
+                                    <th>Qty Keluar *</th>
+                                    <th>#</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="mutasiBody">
+                                <!-- baris di-generate oleh JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="button"
+                            id="btnTambahObat"
+                            class="btn-primary">
+                        + Tambah Obat
+                    </button>
+                </form>
+            </div>
+
+        </div>
+        <!-- ===== END MODAL BODY ===== -->
+
+        <!-- ===== MODAL FOOTER ===== -->
+        <div class="modal-footer">
+            <button type="button"
+                    id="btnSimpanMutasi"
+                    class="btn-primary">
+                💾 Simpan
+            </button>
+            <button type="button" class="btn-secondary" id="btnBatal">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="{{ url_for('static',
+           filename='js/gudang_farmasi/mutasi_obat/mutasi_obat.js') }}?v=1"></script>
+{% endblock %}

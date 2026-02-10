@@ -1,0 +1,1399 @@
+/* =========================
+   TITLE
+========================= */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* =========================
+   TOP FILTER BAR
+========================= */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* =========================
+   FILTER SELECT
+========================= */
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 200px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.20);
+}
+
+/* FILTER BOX */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    margin-left: 53px;
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* SCROLL KE KANAN */
+.table-scroll-x {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+.kunjungan-table {
+    min-width: 1600px;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    table-layout: auto;
+}
+
+.kunjungan-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 16px;
+    text-align: center;
+}
+
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.kunjungan-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* =========================
+   NOMINAL
+========================= */
+.nominal {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nominal.minus {
+    color: #dc2626;
+}
+
+.nominal.plus {
+    color: #15803d;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+.badge-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-belum {
+    background: #f97316;
+    color: #fff;
+}
+
+.badge-lunas {
+    background: #22c55e;
+    color: #fff;
+}
+
+/* =========================
+   ACTION COLUMN
+========================= */
+.kunjungan-table th:last-child,
+.kunjungan-table td:last-child {
+    width: 120px;
+    text-align: center;
+}
+
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-action {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-action img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.85;
+    transition: 0.12s;
+}
+
+.btn-action:hover img {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty-state {
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .top-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-box {
+        flex-direction: column;
+        margin-left: 0;
+    }
+
+    .filter-select,
+    #filterSearch {
+        width: 100%;
+    }
+
+    .table-container {
+        padding: 12px;
+        border-radius: 16px;
+    }
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #fff;
+    width: 95vw;
+    height: 95vh;
+    max-width: none;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-header {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    background: #184a78;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 40px;
+    font-size: 13px;
+}
+
+.modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.modal-table th,
+.modal-table td {
+    padding: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    border-top: 1px solid #e5e5e5;
+    background: #fafafa;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================
+   MODAL SUMMARY
+========================= */
+.modal-summary {
+    border-top: 1px solid #ddd;
+    padding: 12px 20px;
+    background: #fafafa;
+}
+
+.modal-summary .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.modal-summary .row.total {
+    font-size: 18px;
+    font-weight: bold;
+}
+.no-penjualan-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.no-penjualan-link .icon-view {
+    width: 16px;
+    height: 16px;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.no-penjualan-link .icon-view:hover {
+    opacity: 1;
+}
+
+/* =========================
+   FIX JARAK CHECKBOX KE TEKS
+========================= */
+
+/* kolom checkbox (kolom pertama) */
+.modal-table th:first-child,
+.modal-table td:first-child {
+    width: 36px;          /* kontrol jarak */
+    padding-right: 6px;   /* jarak ke teks */
+    text-align: center;
+}
+
+/* kolom teks setelah checkbox */
+.modal-table td:nth-child(2),
+.modal-table th:nth-child(2) {
+    padding-left: 6px;    /* rapetin */
+}
+
+/* harga satuan & total rata kanan */
+.modal-table td.nominal,
+.modal-table th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+/* =========================
+   FIX ALIGN HEADER & ISI MODAL TABLE
+========================= */
+
+/* checkbox */
+.modal-table th:first-child,
+.modal-table td:first-child {
+    width: 36px;
+    text-align: center;
+}
+
+/* uraian / no penjualan */
+.modal-table th:nth-child(2),
+.modal-table td:nth-child(2) {
+    width: 360px;
+}
+
+/* dokter */
+.modal-table th:nth-child(3),
+.modal-table td:nth-child(3) {
+    width: 260px;
+}
+
+/* tanggal */
+.modal-table th:nth-child(4),
+.modal-table td:nth-child(4) {
+    width: 170px;
+    white-space: nowrap;
+}
+
+/* qty */
+.modal-table th:nth-child(5),
+.modal-table td:nth-child(5) {
+    width: 60px;
+    text-align: center;
+}
+
+/* harga satuan (hanya ada di tindakan) */
+.modal-table th:nth-child(6),
+.modal-table td:nth-child(6) {
+    width: 150px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* total */
+.modal-table th:last-child,
+.modal-table td:last-child {
+    width: 160px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   FIX FINAL: HEADER MODAL TABLE BENAR-BENAR SEJAJAR
+========================================================= */
+
+/* kunci layout tabel */
+.modal-table {
+    table-layout: fixed;
+}
+
+/* samakan tinggi & alignment th dan td */
+.modal-table th,
+.modal-table td {
+    padding: 8px 8px;
+    vertical-align: middle;     /* 🔥 KUNCI INI */
+    line-height: 1.4;           /* 🔥 SAMAKAN TEKS */
+}
+
+/* header jangan lebih tinggi */
+.modal-table thead th {
+    font-weight: 600;
+    background: #f8fafc;
+}
+
+/* kolom checkbox */
+.modal-table th:first-child,
+.modal-table td:first-child {
+    width: 36px;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+/* pastikan icon / checkbox di tengah */
+.modal-table input[type="checkbox"] {
+    vertical-align: middle;
+    margin: 0;
+}
+
+/* rata kanan nominal */
+.modal-table td.nominal,
+.modal-table th.nominal,
+.modal-table th:last-child,
+.modal-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   FIX FINAL: BASELINE HEADER = BASELINE ISI
+========================================================= */
+
+/* kunci layout */
+.modal-table {
+    table-layout: fixed;
+}
+
+/* SAMAKAN baseline teks */
+.modal-table thead th {
+    vertical-align: bottom;   /* 🔥 INI KUNCINYA */
+    padding-top: 10px;
+    padding-bottom: 6px;
+}
+
+/* body juga pastikan baseline sama */
+.modal-table tbody td {
+    vertical-align: bottom;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/* kolom checkbox jangan bikin header turun */
+.modal-table th:first-child {
+    font-size: 0;             /* 🔥 cegah karakter ✔ naikkan baseline */
+}
+
+.modal-table th:first-child::before {
+    font-size: 13px;
+}
+
+/* checkbox isi tetap normal */
+.modal-table td:first-child {
+    vertical-align: middle;
+}
+
+/* =========================================================
+   VISUAL GRID: BIAR TETAP RAPI WALAU KOLOM BEDA
+========================================================= */
+
+/* garis vertikal antar kolom */
+.modal-table th,
+.modal-table td {
+    border-right: 1px solid #e5e7eb;
+}
+
+/* hapus garis di kolom terakhir */
+.modal-table th:last-child,
+.modal-table td:last-child {
+    border-right: none;
+}
+
+/* header lebih tegas */
+.modal-table thead th {
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+/* =========================================================
+   CENTER KOLUMN DOKTER & TANGGAL (FINAL)
+========================================================= */
+
+/* KOLOM DOKTER */
+.modal-table th:nth-child(3),
+.modal-table td:nth-child(3) {
+    text-align: center;
+}
+
+/* KOLOM TANGGAL */
+.modal-table th:nth-child(4),
+.modal-table td:nth-child(4) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   INFO PASIEN → 3 BOX RAPI
+========================================================= */
+
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.info-box {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+}
+
+.info-box h5 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #084772;
+}
+
+.info-box div {
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+/* responsive: jadi 1 kolom di HP */
+@media (max-width: 768px) {
+    .modal-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   DIVIDER PEMBATAS ANTAR SECTION MODAL
+========================================================= */
+
+.modal-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 2px 0 4px;
+}
+
+.icon-view {
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.obat-detail-box {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   FIX KHUSUS SUMMARY PEMBAYARAN (AMAN)
+   HANYA BERLAKU DI MODAL PEMBAYARAN
+========================= */
+.modal-box .modal-summary {
+    max-width: 520px;      /* 🔥 batasi lebar */
+    margin-left: auto;     /* 🔥 geser ke kanan */
+}
+
+.modal-box .modal-summary .row {
+    justify-content: flex-end; /* 🔥 rapet */
+    gap: 16px;
+}
+
+.modal-box .modal-summary .row span {
+    min-width: 200px;      /* label sejajar */
+}
+
+.modal-box .modal-summary .row strong {
+    min-width: 160px;
+    text-align: right;
+}
+
+.modal-box .modal-summary .row input {
+    width: 120px;
+    text-align: right;
+}
+
+/* =========================
+   PINDAHKAN SUMMARY KE KIRI (AMAN)
+========================= */
+.modal-box .modal-summary {
+    max-width: 520px;   /* jangan terlalu lebar */
+    margin-left: 0;     /* nempel kiri */
+    margin-right: auto;
+}
+
+/* rapikan baris summary */
+.modal-box .modal-summary .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* label kiri */
+.modal-box .modal-summary .row span {
+    min-width: 200px;
+}
+
+/* angka kanan */
+.modal-box .modal-summary .row strong {
+    min-width: 160px;
+    text-align: right;
+}
+
+/* input diskon */
+.modal-box .modal-summary .row input {
+    width: 120px;
+    text-align: right;
+}
+
+/* total bayar tetap tegas */
+.modal-box .modal-summary .row.total {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Container pembungkus Rp dan Input */
+.input-group-custom {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding: 4px 10px;
+    width: 180px; /* Sesuaikan lebar agar pas */
+    box-sizing: border-box;
+}
+
+.input-group-custom .currency-label {
+    color: #555;
+    font-weight: bold;
+    margin-right: 5px;
+    font-size: 14px;
+}
+
+.input-group-custom input {
+    border: none !important;
+    outline: none !important;
+    text-align: right !important;
+    width: 100% !important;
+    font-size: 14px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-family: inherit;
+}
+
+/* Efek saat kotak diklik */
+.input-group-custom:focus-within {
+    border-color: #084772;
+    box-shadow: 0 0 0 2px rgba(8, 71, 114, 0.1);
+}
+/* Cari atau ganti bagian row untuk input diskonObat */
+.modal-summary .row div {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.modal-summary .row div span {
+    min-width: unset !important; /* Supaya Rp tidak melebar jauh */
+    color: #666;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.modal-summary .row div input#diskonObat {
+    border: none !important; /* Hilangkan border bawaan input */
+    outline: none !important;
+    padding: 4px 0;
+    width: 100% !important; /* Ikuti sisa lebar div */
+    text-align: right;
+}
+/* Container pembungkus yang diperlebar */
+.input-group-custom {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding: 6px 12px; /* Padding ditambah supaya lebih tinggi sedikit */
+    width: 200px;      /* Perlebar dari 140px/160px ke 200px */
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+
+/* Label label sebelah kiri (Diskon, Di Bayar) */
+.modal-box .modal-summary .row span {
+    min-width: 180px; /* Kurangi sedikit min-width label supaya input punya ruang */
+    display: flex;
+    align-items: center;
+}
+
+/* Input area */
+.input-group-custom input {
+    border: none !important;
+    outline: none !important;
+    text-align: right !important;
+    width: 100% !important;
+    font-size: 15px !important; /* Ukuran font dinaikkan sedikit agar jelas */
+    font-weight: 500;
+    padding: 0 !important;
+    background: transparent !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.currency-label {
+    font-weight: bold;
+    color: #444;
+    margin-right: 8px;
+    font-size: 14px;
+}
+.input-group-custom {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    padding: 6px 12px;
+    width: 200px; /* Diperlebar sesuai permintaan sebelumnya */
+    box-sizing: border-box;
+}
+
+.input-group-custom input {
+    border: none !important;
+    outline: none !important;
+    text-align: right !important;
+    width: 100% !important;
+    font-size: 15px !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+#totalObat,
+#totalDiskonObat,
+#totalPpnObat {
+    text-align: right;
+    display: inline-block;
+    min-width: 140px; /* biar sejajar rapi */
+}
+
+.modal-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #ddd;
+    background: #f8f9fa;
+}
+
+/* kolom kanan */
+.modal-summary > div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+/* group 3 nempel bawah */
+.modal-summary > div:last-child > .row:nth-of-type(4) {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+/* =========================
+   FIX FINAL SUMMARY KANAN
+   TANPA UBAH HTML
+========================= */
+
+/* pastikan modal-summary grid 2 kolom */
+.modal-summary {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* kolom kanan jadi flex vertikal */
+/*.modal-summary > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+}*/
+/* KHUSUS KOLOM DETAIL TRANSFER / QRIS */
+#detailTransferQRIS {
+    display: flex;
+    flex-direction: column;
+}
+
+/* FORCE HIDE (MENANG DARI SEMUA RULE) */
+#detailTransferQRIS.hidden-force {
+    display: none !important;
+}
+
+
+/* 3 baris pertama = group atas */
+.modal-summary > div:last-child > .row:nth-child(-n+3) {
+    margin-bottom: 6px;
+}
+
+/* baris BAYAR PASIEN */
+.modal-summary > div:last-child > .row:nth-child(4) {
+    margin-top: auto !important;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+}
+
+/* PEMBULATAN */
+.modal-summary > div:last-child > .row:nth-child(5) {
+    margin-top: 6px;
+}
+
+/* TOTAL TAGIHAN (div terakhir) */
+.modal-summary > div:last-child > div:last-child {
+    margin-top: 6px;
+}
+
+/* Container Utama dengan Scrollbar */
+.summary-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #ffffff;
+    border-top: 1px solid #ebeef5;
+    border-bottom: 1px solid #ebeef5;
+    margin-top: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    /* Kolom: Rincian | Potongan | Metode | Info Detail */
+    grid-template-columns: 280px 240px 280px 320px;
+    min-width: 1120px;
+    margin: 0 auto;
+}
+
+.summary-col {
+    padding: 20px;
+    border-right: 1px solid #f0f2f5;
+}
+
+.summary-col:last-child {
+    border-right: none;
+    background-color: #f8f9fa; /* Kolom detail lebih kontras */
+}
+
+/* Tipografi & Label */
+.label-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #909399;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+/* Styling Input & Select */
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 150px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 28px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    padding: 0 8px;
+    text-align: right;
+    font-size: 13px;
+}
+
+.input-full {
+    width: 100%;
+    height: 32px;
+    margin-bottom: 10px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+/* Warna Khusus */
+.text-danger { color: #f56c6c; }
+.text-success { color: #67c23a; }
+.text-primary { color: #409eff; }
+.text-bold { font-weight: bold; }
+
+.total-display {
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #dcdfe6;
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: #303133;
+    display: block;
+}
+/* =========================================================
+   REVISI MODAL SUMMARY (CLEAN & SPACIOUS)
+========================================================= */
+
+/* Container Utama */
+.summary-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    gap: 0;
+    padding: 0;
+    border-top: 1px solid #ddd;
+    background-color: #f8f9fa;
+    max-width: none;
+    margin-left: 0;
+}
+
+/* Pengaturan Kolom */
+.summary-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 15px; /* Spacing lebih luas */
+    border-right: 1px solid #dee2e6;
+}
+
+.summary-section:last-child {
+    background-color: #f1f3f5;
+    border-right: none;
+}
+
+/* Styling Baris & Label */
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+}
+
+.label-small {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.label-bold {
+    font-size: 0.85em;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input Group Re-Styled */
+.input-group-modern {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    width: 150px;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.input-group-modern:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.1);
+}
+
+.input-group-modern .currency-text {
+    font-size: 0.75em;
+    padding: 0 8px;
+    background: #f1f3f5;
+    color: #666;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #d6d6d6;
+    font-weight: bold;
+}
+
+.input-group-modern input {
+    border: none !important;
+    outline: none !important;
+    width: 100% !important;
+    text-align: right !important;
+    padding: 0 8px !important;
+    font-size: 0.9em !important;
+    background: transparent !important;
+}
+
+/* Footer Section */
+.summary-footer {
+    text-align: right;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 2px solid #333;
+}
+
+.total-label {
+    font-size: 0.7em;
+    font-weight: bold;
+    color: #666;
+    display: block;
+    margin-bottom: -2px;
+}
+
+.total-value {
+    font-size: 1.8em;
+    color: #000;
+    letter-spacing: -1px;
+}
+
+/* Styling Dropdowns & Ref */
+.form-group-custom {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group-custom label {
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-control-custom {
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    padding: 0 8px;
+    font-size: 0.85em;
+}
+
+.hidden-force {
+    display: none !important;
+}
+/* Geser checkbox ke bawah Pembulatan (kolom label) */
+.metode-bayar {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metode-bayar label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.metode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;              /* jarak checkbox ↔ teks */
+    font-size: 0.85em;
+    font-weight: bold;
+    margin: 2px 0;
+    cursor: pointer;
+}
+
+.metode-toggle input {
+    margin: 0;
+}
+
+#cbTransfer:checked + .label-toggle {
+    display: none;
+}
+
+#cbQRIS:checked + .label-toggle {
+    display: none;
+}
+
+#cbTransfer:checked,
+#cbQRIS:checked {
+    transform: scale(0.9);
+}
+.metode-bayar {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metode-bayar label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.metode-bayar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metode-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metode-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.transfer-input,
+.qris-input {
+    width: 150px;
+    height: 28px;
+    background-color: #eee;
+}
+
+/* DETAIL TRANSFER / QRIS */
+#detailTransferQRIS select,
+#detailTransferQRIS input {
+    max-width: 150px;     /* atur sesuai selera: 240–280px */
+    width: 100%;
+}
+
+.summary-scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+.summary-scroll-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+.summary-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+#modalPembayaran {
+    z-index: 9000;
+}
+
+/* === FIX SWEETALERT DI ATAS SEMUA MODAL === */
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+
+/* ================================
+   DETAIL PEMBAYARAN MODAL
+================================ */
+
+.detail-pembayaran {
+    font-size: 14px;
+}
+
+.dp-card {
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.dp-header {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.dp-section {
+    margin-top: 14px;
+}
+
+.dp-section-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-left: 6px;
+    border-left: 4px solid #0d6efd;
+}
+
+.dp-obat .dp-section-title {
+    border-left-color: #198754;
+}
+
+.dp-metode .dp-section-title {
+    border-left-color: #ffc107;
+}
+
+.dp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dp-table th {
+    background: #f1f3f5;
+    font-weight: 600;
+    padding: 6px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.dp-table td {
+    padding: 6px;
+    border-bottom: 1px dashed #dee2e6;
+}
+
+.dp-table .text-end {
+    text-align: right;
+}
+
+.dp-table .text-center {
+    text-align: center;
+}
+
+.dp-summary {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px dashed #dee2e6;
+}
+
+.dp-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.dp-summary-row.total {
+    font-weight: 700;
+    font-size: 16px;
+    color: #0d6efd;
+}
+
+.dp-section {
+    margin-top: 16px;
+}
+
+.dp-section-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.dp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dp-table th,
+.dp-table td {
+    padding: 6px 8px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.dp-table thead th {
+    background: #f5f6f7;
+    font-weight: 600;
+}
+
+.dp-total-row td {
+    border-top: 2px solid #ccc;
+    background: #fafafa;
+}
+
+/* BARIS TOTAL (TINDAKAN & OBAT) */
+.dp-total-row td {
+    font-weight: 700;          /* BOLD */
+    border-top: 2px solid #999;
+    background-color: #f9fafb;
+}
+
+/* Angka total lebih menonjol */
+.dp-total-row td:last-child {
+    color: #1f2937; /* abu tua / hampir hitam */
+    font-size: 14px;
+}
+.dp-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dp-header-action {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+.dp-header {
+    display: flex;
+    align-items: center;
+}
+
+.dp-header-info {
+    display: flex;
+    gap: 40px;
+}
+
+/* 🔥 INI KUNCINYA */
+.dp-header-action {
+    margin-left: auto;   /* dorong ke kanan penuh */
+    display: flex;
+    gap: 10px;
+}

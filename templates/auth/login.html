@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Smart Health Digital</title>
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+
+<style>
+    /* PAGE & BACKGROUND */
+    html,body { height:100%; margin:0; }
+    body {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family: Arial, sans-serif;
+        background: url('{{ url_for("static", filename="images/background.png") }}') center/cover no-repeat fixed;
+        position:relative;
+        overflow:hidden;
+    }
+    /* dark overlay to improve contrast */
+    body::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.45);
+        z-index:0;
+    }
+
+    /* LOGIN CARD - centered content */
+    .login-box {
+        position:relative;
+        z-index:2;
+        width:360px;
+        padding:34px 28px;
+        border-radius:16px;
+        background: rgba(255,255,255,0.12);
+        border:1px solid rgba(255,255,255,0.35);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        display:flex;
+        flex-direction:column;
+        align-items:center;        /* <-- center all children horizontally */
+    }
+
+    /* logo & title */
+    .logo { width:120px; margin-bottom:12px; filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    .login-title { color:#fff; font-size:22px; font-weight:700; margin:6px 0 18px 0; text-align:center; }
+
+    /* error message: centered and limited width */
+    .error {
+        width:88%;
+        background:rgba(255,0,0,0.18);
+        color:#ff4444;
+        padding:10px;
+        border-radius:8px;
+        border:1px solid rgba(255,0,0,0.35);
+        margin-bottom:14px;
+        text-align:center;
+        font-size:14px;
+    }
+
+    /* INPUT - use fixed max-width but centered by parent */
+    .input-box {
+        position:relative;
+        width:88%;
+        max-width:300px;   /* keep inputs compact on large screens */
+        margin-bottom:14px;
+    }
+    .input-box img {
+        position:absolute;
+        left:12px;
+        top:50%;
+        transform:translateY(-50%);
+        width:18px;
+        opacity:0.85;
+    }
+    .input-box input {
+        width:100%;
+        padding:11px 12px 11px 42px;
+        border-radius:8px;
+        border:none;
+        background:rgba(255,255,255,0.95);
+        font-size:15px;
+        box-sizing:border-box;
+    }
+    .input-box input:focus {
+        outline:none;
+        box-shadow:0 0 8px rgba(11,125,218,0.35);
+        border:1px solid #0b7dda;
+    }
+
+    /* BUTTON - fixed shorter width and centered */
+    .btn-login {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        width:180px;       /* fixed short width */
+        padding:11px 16px;
+        border-radius:8px;
+        border:none;
+        background:#0b7dda;
+        color:#fff;
+        font-size:16px;
+        cursor:pointer;
+    }
+    .btn-login img { width:18px; }
+    .btn-login:hover { transform:translateY(-3px); background:#0865ad; box-shadow:0 8px 20px rgba(0,0,0,0.25); }
+
+    /* small screens: make card a little narrower */
+    @media (max-width:420px){
+        .login-box { width:92%; padding:24px; }
+        .input-box { width:94%; max-width:none; }
+        .btn-login { width:60%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <!-- logo centered -->
+    <img src="{{ url_for('static', filename='images/logo-small.png') }}" class="logo" alt="SmartHealth logo">
+
+    <div class="login-title">DSmartHealth Login</div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- form: inputs use a consistent max-width and are centered by parent -->
+    <form method="POST" autocomplete="off" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="input-box">
+            <img src="{{ url_for('static', filename='icons/user.png') }}" alt="user icon">
+            <input type="text" name="username" placeholder="Username" required autofocus>
+        </div>
+
+        <div class="input-box">
+            <img src="{{ url_for('static', filename='icons/lock.png') }}" alt="lock icon">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="btn-login">
+            <img src="{{ url_for('static', filename='icons/login.png') }}" alt="login icon">
+            Masuk
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

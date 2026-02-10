@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kartu Kunjungan</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+}
+
+.print-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+.card {
+    width: 360px;
+    border: 2px solid black;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.header {
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.info {
+    font-size: 13px;
+    line-height: 1.4em;
+}
+
+.qr {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* PRINT FIX */
+@media print {
+    @page {
+        size: 105mm 68mm; /* Ukuran kartu sekitar 9cm x 6cm */
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .print-container {
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+    }
+
+    .card {
+        transform: scale(1);
+        transform-origin: top left;
+        margin: auto;
+    }
+
+}
+</style>
+
+</head>
+
+<body onload="window.print()">
+
+<div class="print-container">
+<div class="card">
+
+    <div class="header">
+        SMART-HEALTH<br>
+        <span style="font-size:11px">KARTU KUNJUNGAN PASIEN</span>
+    </div>
+
+    <div class="info">
+        <div class="bold">Nama: {{ data[1] }}</div>
+        <div>No. RM: <b>{{ data[0] }}</b></div>
+        <div>No. Kunjungan: {{ data[2] }}</div>
+        <div>Poli: {{ data[4] }}</div>
+        <div>No. Antrian: {{ data[6] }}</div>
+        <div>Dokter: {{ data[5] }}</div>
+        <div>Tanggal: {{ data[3] }}</div>
+    </div>
+
+    <div class="qr">
+    <img src="https://barcode.tec-it.com/barcode.ashx?data={{ data[2] }}&code=Code128&multiplebarcodes=false&translate-esc=true&height=10&width=70&hidehrt=true">
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>
